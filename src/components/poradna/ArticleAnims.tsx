@@ -966,3 +966,168 @@ export function SrcsetAnim() {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Prompty – krátké zadání dá obecný výsledek, doplněné zadání přesný  */
+/* ------------------------------------------------------------------ */
+const PROMPT_CHIPS = [
+  { label: 'pro koho', c: '#FF6B73' },
+  { label: 'cíl', c: '#F29E4C' },
+  { label: 'fakta', c: '#FFE66D' },
+  { label: 'tón', c: '#4ECDC4' },
+  { label: 'délka', c: '#6C7BD0' },
+];
+
+export function PromptAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(11, 0.82);
+  const out = 1 - ramp(t, 0.92, 0.98);
+  const first = easeOut(ramp(t, 0.02, 0.1));
+  const blob = easeOut(ramp(t, 0.12, 0.22));
+  const chipsIn = (i: number) => easeBack(ramp(t, 0.3 + i * 0.05, 0.36 + i * 0.05));
+  const grown = easeInOut(ramp(t, 0.3, 0.58));
+  const sharp = easeOut(ramp(t, 0.6, 0.72));
+  const score = Math.round(lerp(2, 9, grown * 0.6 + sharp * 0.4));
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* zadání */}
+        <text x={40} y={40} fontSize={12} fontWeight={800} fill={SOFT} opacity={first}>
+          ZADÁNÍ
+        </text>
+        <g opacity={first}>
+          <rect x={40} y={52} width={240} height={lerp(48, 196, grown)} rx={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          <rect x={58} y={70} width={150} height={7} rx={3.5} fill={VIOLET} />
+          {PROMPT_CHIPS.map((c, i) => {
+            const k = chipsIn(i);
+            return (
+              <g key={c.label} transform={`translate(${58} ${96 + i * 28})`} opacity={k}>
+                <rect width={64} height={20} rx={10} fill={c.c} fillOpacity={0.55} stroke={INK} strokeWidth={1} transform={`scale(${k})`} />
+                <text x={32 * k} y={14} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INK} opacity={k > 0.6 ? 1 : 0}>
+                  {c.label}
+                </text>
+                <rect x={74} y={7} width={(100 - i * 12) * k} height={5} rx={2.5} fill={INK} opacity={0.25} />
+              </g>
+            );
+          })}
+        </g>
+
+        {/* šipka */}
+        <path d="M296 150 H330" stroke={INK} strokeOpacity={0.35} strokeWidth={2} strokeDasharray="4 4" opacity={blob} />
+        <path d="M326 144 L334 150 L326 156" fill="none" stroke={INK} strokeOpacity={0.5} strokeWidth={2} opacity={blob} />
+
+        {/* výsledek */}
+        <text x={346} y={40} fontSize={12} fontWeight={800} fill={SOFT} opacity={blob}>
+          VÝSLEDEK
+        </text>
+        <g opacity={blob}>
+          <rect x={346} y={52} width={214} height={196} rx={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          {Array.from({ length: 7 }, (_, i) => {
+            const vague = 1 - sharp;
+            const w = [0.92, 0.84, 0.95, 0.7, 0.88, 0.62, 0.8][i];
+            return (
+              <rect
+                key={i}
+                x={364}
+                y={74 + i * 22}
+                width={178 * w}
+                height={i === 0 ? 8 : 6}
+                rx={3}
+                fill={i === 0 ? (sharp > 0.5 ? TEAL : INK) : i === 3 && sharp > 0.5 ? '#FFE66D' : INK}
+                opacity={i === 0 ? 0.85 : lerp(0.12, 0.3, sharp) + 0.06 * vague}
+              />
+            );
+          })}
+        </g>
+
+        {/* hodnocení */}
+        <g opacity={blob} transform="translate(453 274)">
+          <rect x={-107} y={-12} width={214} height={10} rx={5} fill="#eeeef3" />
+          <rect x={-107} y={-12} width={214 * (score / 10)} height={10} rx={5} fill={score >= 7 ? TEAL : score >= 4 ? ORANGE : CORAL} />
+          <text x={0} y={16} textAnchor="middle" fontSize={12} fontWeight={800} fill={INK}>
+            {score >= 7 ? 'použitelný text' : score >= 4 ? 'ujde' : 'obecné řeči'}
+          </text>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Data do AI – co projde, co se upraví, co se zastaví                 */
+/* ------------------------------------------------------------------ */
+const DC_ITEMS = [
+  { label: 'text webu', c: TEAL, fate: 'pass' },
+  { label: 'ceník', c: TEAL, fate: 'pass' },
+  { label: 'jméno zákazníka', c: ORANGE, fate: 'mask' },
+  { label: 'heslo', c: CORAL, fate: 'stop' },
+  { label: 'smlouva', c: ORANGE, fate: 'mask' },
+];
+
+export function DataFilterAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(11, 0.84);
+  const out = 1 - ramp(t, 0.92, 0.98);
+  const gate = easeOut(ramp(t, 0, 0.06));
+  const GX = 300;
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* okno AI */}
+        <g opacity={gate}>
+          <rect x={430} y={56} width={140} height={188} rx={16} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          <rect x={448} y={74} width={50} height={8} rx={4} fill={VIOLET} />
+          <text x={500} y={272} textAnchor="middle" fontSize={13} fontWeight={800} fill={INK}>
+            AI asistent
+          </text>
+        </g>
+        {/* brána */}
+        <g opacity={gate}>
+          <rect x={GX - 6} y={40} width={12} height={220} rx={6} fill={VIOLET} opacity={0.25} />
+          <rect x={GX - 2} y={40} width={4} height={220} rx={2} fill={VIOLET} />
+          <text x={GX} y={30} textAnchor="middle" fontSize={12} fontWeight={800} fill={VIOLET_INK}>
+            pravidla
+          </text>
+        </g>
+
+        {DC_ITEMS.map((it, i) => {
+          const a = 0.06 + i * 0.13;
+          const go = easeInOut(ramp(t, a, a + 0.12));
+          const after = easeInOut(ramp(t, a + 0.12, a + 0.2));
+          const y = 70 + i * 36;
+          const stop = it.fate === 'stop';
+          const mask = it.fate === 'mask';
+          const slot = DC_ITEMS.slice(0, i).filter((x) => x.fate !== 'stop').length;
+          let x = lerp(30, GX - 110, go);
+          let yy = y;
+          let sc = 1;
+          if (go >= 1) {
+            if (stop) x = lerp(GX - 110, GX - 140, after);
+            else {
+              x = lerp(GX - 110, 444, after);
+              yy = lerp(y, 96 + slot * 30, after);
+              sc = lerp(1, 0.9, after);
+            }
+          }
+          const appear = easeOut(ramp(t, a - 0.04, a));
+          return (
+            <g key={it.label} opacity={appear * (stop ? 1 - ramp(t, a + 0.24, a + 0.3) : 1)}>
+              <g transform={`translate(${x} ${yy}) scale(${sc})`}>
+                <rect width={104} height={24} rx={12} fill={it.c} fillOpacity={0.5} stroke={INK} strokeWidth={1} />
+                <text x={52} y={16} textAnchor="middle" fontSize={11} fontWeight={700} fill={INK}>
+                  {mask && after > 0.3 ? (it.label === 'smlouva' ? 'smlouva ███' : 'Zákazník A') : it.label}
+                </text>
+              </g>
+              {stop && go >= 1 && (
+                <g transform={`translate(${GX - 18} ${y + 12})`} opacity={1 - ramp(t, a + 0.24, a + 0.3)}>
+                  <circle r={10} fill="#fff" stroke="#B8313B" strokeWidth={2} />
+                  <path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#B8313B" strokeWidth={2.2} strokeLinecap="round" />
+                </g>
+              )}
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}

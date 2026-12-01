@@ -444,3 +444,27 @@
 @media (max-width: 640px) { .wis-grid { grid-template-columns: 1fr 1fr; } .wis-grid .main { grid-column: 1 / -1; } .calc-field select { width: 6.5rem; } }
 @media (prefers-reduced-motion: reduce) { .ais-bar span, .wis-fill { transition: none; } }
 .prose .formula { padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--bg); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Prompty – skládačka zadání */
+.pb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.pb-fields .pb-wide { grid-column: 1 / -1; }
+.pb-check { display: inline-flex; align-items: center; gap: 0.5rem; padding-bottom: 0.7rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.pb-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.pb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.8rem; }
+.pb-score { padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: #FFE3E0; color: #B8313B; }
+.pb-score.s4, .pb-score.s5 { background: #FFF1D6; color: #A3570C; }
+.pb-score.s6 { background: #DDF5EC; color: #1D7968; }
+.pb-prompt { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; background: #f6f6f9; color: var(--ink); font: inherit; font-size: 0.95rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .pb-fields { grid-template-columns: 1fr; } }
+
+/* Co nevkládat do AI – kontrola dat */
+.prose .dc-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.prose .dc-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; align-items: baseline; margin: 0; padding: 0.75rem 0.9rem; border-radius: 14px; background: #f6f6f9; }
+.dc-badge { grid-row: span 2; align-self: start; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.dc-tip { font-size: 0.9rem; color: var(--ink-soft); }
+.dc-ok .dc-badge { background: #DDF5EC; color: #1D7968; }
+.dc-warn .dc-badge { background: #FFF1D6; color: #A3570C; }
+.dc-no .dc-badge { background: #FFE3E0; color: #B8313B; }
+@media (max-width: 640px) { .prose .dc-list li { grid-template-columns: 1fr; } .dc-badge { grid-row: auto; justify-self: start; } }
+.prose .pb-label { margin: 1.25rem 0 0.4rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.prose > .pb-prompt { margin-bottom: 1.25rem; background: var(--bg); }

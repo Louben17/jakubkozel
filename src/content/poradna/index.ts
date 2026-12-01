@@ -20,6 +20,8 @@ import RozmeryRollUpu from './rozmery-roll-upu';
 import AiVeFirme from './ai-ve-firme';
 import VazbaBrozury from './vazba-brozury';
 import VelikostObrazkuProWeb from './velikost-obrazku-pro-web';
+import JakPsatPrompty from './jak-psat-prompty';
+import CoNevkladatDoAi from './co-nevkladat-do-ai';
 
 // Těla článků podle slugu (metadata jsou v ../articles.ts)
 export const BODIES: Record<string, ComponentType> = {
@@ -44,4 +46,6 @@ export const BODIES: Record<string, ComponentType> = {
   'ai-ve-firme': AiVeFirme,
   'vazba-brozury': VazbaBrozury,
   'velikost-obrazku-pro-web': VelikostObrazkuProWeb,
+  'jak-psat-prompty': JakPsatPrompty,
+  'co-nevkladat-do-ai': CoNevkladatDoAi,
 };

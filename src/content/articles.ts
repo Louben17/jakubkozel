@@ -17,6 +17,74 @@ export type Article = {
 // Poradna – jen metadata (těla článků jsou v ./poradna/*.tsx, ať se nenačítají do podstránek oborů)
 export const ARTICLES: Article[] = [
   {
+    slug: 'co-nevkladat-do-ai',
+    title: 'Co do ChatGPT nikdy nevkládat: firemní data, GDPR a nastavení účtu',
+    short: 'Co nevkládat do AI',
+    description:
+      'Hesla, rodná čísla, data zákazníků i zdrojový kód. Co do ChatGPT, Claude a Gemini patří a co ne, jak vypnout trénování na vašich datech, proč firemní tarif a co na to GDPR. S kontrolou podle typu dat.',
+    lead: 'V roce 2023 vložili inženýři Samsungu do ChatGPT interní zdrojový kód a firma pak AI na služebních zařízeních zakázala. Co do AI patří, co ne a jak nastavit účet, aby firemní data zůstala firemní.',
+    service: 'ai',
+    published: '2026-12-01',
+    minutes: 7,
+    imageAlt: 'Notebook s otevřeným AI chatem na stole vedle složky dokumentů s červenou pečetí, visacího zámku a fialového lepicího papírku',
+    faq: [
+      {
+        q: 'Používá ChatGPT moje data k trénování?',
+        a: 'U bezplatného účtu a osobních tarifů ano, pokud to v nastavení Ovládání dat (Data Controls) nevypnete. Firemní tarify ChatGPT Business a Enterprise a přístup přes API OpenAI podle svých podmínek k trénování ve výchozím stavu nepoužívá.',
+      },
+      {
+        q: 'Je používání ChatGPT v souladu s GDPR?',
+        a: 'Záleží na tom, co do něj vkládáte. Osobní údaje zákazníků a zaměstnanců patří jen do firemního tarifu, ke kterému máte s poskytovatelem zpracovatelskou smlouvu. Na osobních účtech je nahraďte zástupným textem, třeba „Zákazník A“.',
+      },
+      {
+        q: 'Jak vypnout trénování na mých datech v Claude?',
+        a: 'Anthropic se uživatelů osobních tarifů ptá, jestli smí konverzace použít ke zlepšování modelů, a volbu jde kdykoli změnit v nastavení soukromí. Pokud trénování povolíte, data se uchovávají až pět let. Firemní tarify a API se k tréninku nepoužívají.',
+      },
+      {
+        q: 'Čtou moje konverzace s AI lidé?',
+        a: 'U bezplatných verzí to vyloučit nejde. Google v nápovědě ke Gemini uvádí, že konverzace můžou procházet lidští hodnotitelé, a žádá, ať do něj nezadáváte důvěrné informace. U Gemini ve firemním Google Workspace se podle Googlu obsah bez svolení lidmi nekontroluje.',
+      },
+      {
+        q: 'Mají zaměstnanci používat AI na osobních účtech?',
+        a: 'Na pracovní data ne. Firma nad osobními účty nemá kontrolu a neví, co v nich zůstalo. Lepší je dát lidem firemní účet a jednoduchá pravidla. Zákaz obvykle vede k tomu, že lidé AI používají potají.',
+      },
+    ],
+  },
+  {
+    slug: 'jak-psat-prompty',
+    title: 'Proč vám AI píše nepoužitelné texty: jak psát prompty, které fungují',
+    short: 'Jak psát prompty',
+    description:
+      'AI píše obecné texty, když dostane obecné zadání. Šest věcí, které patří do promptu, příklad před a po, triky lidí, co s AI pracují denně, a skládačka zadání pro ChatGPT, Claude, Gemini i Copilot.',
+    lead: '„Napiš e-mail zákazníkovi“ dá text, který by mohla poslat jakákoli firma. Stačí přidat pár údajů a AI napíše něco, co odešlete skoro bez úprav. Jak na to, s příkladem a skládačkou zadání.',
+    service: 'ai',
+    published: '2026-12-01',
+    minutes: 7,
+    imageAlt: 'Majitelka obchodu u notebooku píše do AI chatu dlouhé strukturované zadání, vedle leží zápisník se seznamem',
+    faq: [
+      {
+        q: 'Co je prompt?',
+        a: 'Zadání, které AI napíšete. Čím víc v něm je informací o čtenáři, cíli a faktech, tím méně si AI musí domýšlet a tím lepší text napíše.',
+      },
+      {
+        q: 'Jak napsat dobrý prompt?',
+        a: 'Napište úkol, pro koho text je, čeho má dosáhnout, fakta, ze kterých má vycházet, tón a délku a čemu se vyhnout. Nakonec AI požádejte, ať se doptá na to, co jí chybí.',
+      },
+      {
+        q: 'Proč si AI vymýšlí?',
+        a: 'Jazykový model doplňuje nejpravděpodobnější pokračování textu. Když mu chybí fakta, doplní taková, která vypadají věrohodně. Dejte mu fakta do zadání, napište, ať si nic nedomýšlí, a čísla, ceny a termíny vždycky zkontrolujte.',
+      },
+      {
+        q: 'Funguje stejný prompt v ChatGPT, Claude i Gemini?',
+        a: 'Ano. Principy dobrého zadání jsou u všech stejné. Rozdíl mezi nástroji je pro běžné texty menší než rozdíl mezi dobrým a špatným zadáním.',
+      },
+      {
+        q: 'Mám AI psát česky, nebo anglicky?',
+        a: 'Česky. Velké modely češtině rozumí dobře a odpovídají v ní. Text po AI ale vždycky přečtěte, občas použije kostrbatou vazbu nebo doslovný překlad z angličtiny.',
+      },
+    ],
+  },
+  {
     slug: 'ai-ve-firme',
     title: 'AI ve firmě: jak zavést umělou inteligenci krok za krokem',
     short: 'AI ve firmě',
