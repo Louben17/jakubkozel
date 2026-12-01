@@ -5,15 +5,17 @@ import { num } from '@/content/paper';
 
 const WEEKS = 4.33; // průměrný počet týdnů v měsíci
 
-const TASKS = [
-  { label: 'E-maily a odpovědi zákazníkům', h: 4 },
-  { label: 'Texty, nabídky, popisky', h: 3 },
-  { label: 'Hledání v dokumentech', h: 2 },
-  { label: 'Zápisy z porad', h: 1.5 },
-  { label: 'Překlady', h: 1 },
-];
+type Task = { id: string; label: string; n: number; before: number; after: number };
 
-const SAVINGS = [10, 20, 30, 40];
+// Výchozí hodnoty jsou modelový odhad pro malou firmu, ne naměřená data. Návštěvník je přepíše podle sebe.
+const TASKS: Task[] = [
+  { id: 'doklady', label: 'Přepis objednávek a faktur z PDF do systému', n: 30, before: 6, after: 1.5 },
+  { id: 'popisky', label: 'Popisky produktů z tabulky parametrů', n: 10, before: 25, after: 6 },
+  { id: 'nabidky', label: 'Cenové nabídky podle ceníku', n: 6, before: 40, after: 15 },
+  { id: 'report', label: 'Pravidelný report z tabulek', n: 1, before: 120, after: 25 },
+  { id: 'smernice', label: 'Dohledání ve smlouvách a směrnicích', n: 15, before: 10, after: 3 },
+  { id: 'preklady', label: 'Překlady produktových listů a návodů', n: 5, before: 45, after: 12 },
+];
 
 function Num({
   label,
@@ -45,60 +47,70 @@ function Num({
   );
 }
 
-// Lidé × hodiny týdně × úspora → ušetřený čas a peníze proti ceně licencí a zaučení
+const days = (d: number) => (d === 1 ? 'pracovní den' : d > 1 && d < 5 ? 'pracovní dny' : 'pracovních dní');
+const months = (m: number) => (m === 1 ? 'měsíc' : m < 5 ? 'měsíce' : 'měsíců');
+
+// Opakované úlohy: kolikrát týdně × (minuty dnes − minuty s AI) → ušetřené hodiny a peníze proti nákladům na AI
 export default function AiSavings() {
-  const [people, setPeople] = useState(5);
-  const [tasks, setTasks] = useState<string[]>([TASKS[0].label, TASKS[1].label]);
-  const [extra, setExtra] = useState(0);
-  const [saving, setSaving] = useState(20);
+  const [tasks, setTasks] = useState<Task[]>(TASKS.slice(0, 2));
   const [rate, setRate] = useState(450);
-  const [licence, setLicence] = useState(600);
-  const [training, setTraining] = useState(6);
+  const [aiCost, setAiCost] = useState(2000);
+  const [setupH, setSetupH] = useState(30);
 
-  const toggle = (l: string) => setTasks((ts) => (ts.includes(l) ? ts.filter((x) => x !== l) : [...ts, l]));
-  const hoursWeek = TASKS.filter((t) => tasks.includes(t.label)).reduce((a, t) => a + t.h, 0) + extra;
+  const toggle = (t: Task) =>
+    setTasks((ts) => (ts.some((x) => x.id === t.id) ? ts.filter((x) => x.id !== t.id) : [...ts, t]));
+  const edit = (id: string, key: 'n' | 'before' | 'after', v: number) =>
+    setTasks((ts) => ts.map((x) => (x.id === id ? { ...x, [key]: v } : x)));
 
-  const savedMonth = people * hoursWeek * WEEKS * (saving / 100);
+  const rows = tasks.map((t) => ({ ...t, saved: (t.n * WEEKS * Math.max(0, t.before - t.after)) / 60 }));
+  const savedMonth = rows.reduce((a, r) => a + r.saved, 0);
   const value = savedMonth * rate;
-  const cost = people * licence;
-  const net = value - cost;
-  const setup = people * training * rate;
+  const net = value - aiCost;
+  const setup = setupH * rate;
   const payback = net > 0 ? setup / net : Infinity;
+  const top = [...rows].sort((a, b) => b.saved - a.saved)[0];
+  const yearDays = Math.round((savedMonth * 12) / 8);
 
   return (
     <div className="calc">
       <fieldset className="calc-field">
-        <legend>Na co chcete AI používat (hodin týdně na člověka)</legend>
+        <legend>Které úlohy se u vás opakují</legend>
         <div className="calc-presets">
           {TASKS.map((t) => {
-            const on = tasks.includes(t.label);
+            const on = tasks.some((x) => x.id === t.id);
             return (
-              <button key={t.label} type="button" className={`calc-chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => toggle(t.label)}>
-                {t.label} · {num(t.h, 1)} h
+              <button key={t.id} type="button" className={`calc-chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => toggle(t)}>
+                {t.label}
               </button>
             );
           })}
         </div>
       </fieldset>
 
-      <div className="calc-inputs">
-        <Num label="Lidí v týmu" value={people} set={setPeople} min={1} max={500} />
-        <Num label="Další hodiny týdně" value={extra} set={setExtra} max={40} step={0.5} />
-        <Num label="Cena hodiny práce (Kč)" value={rate} set={setRate} max={5000} step={50} />
-        <Num label="Licence na osobu / měsíc (Kč)" value={licence} set={setLicence} max={10000} step={50} />
-        <Num label="Zaučení na osobu (h)" value={training} set={setTraining} max={80} />
-      </div>
-
-      <fieldset className="calc-field">
-        <legend>Kolik času AI na těch úlohách ušetří</legend>
-        <div className="calc-seg">
-          {SAVINGS.map((s) => (
-            <button key={s} type="button" className={saving === s ? 'on' : ''} aria-pressed={saving === s} onClick={() => setSaving(s)}>
-              {s} %
-            </button>
+      {rows.length > 0 && (
+        <div className="ais-rows">
+          <p className="ais-head" aria-hidden="true">
+            <span>Úloha</span>
+            <span>Kolikrát týdně</span>
+            <span>Minut dnes</span>
+            <span>Minut s AI vč. kontroly</span>
+          </p>
+          {rows.map((r) => (
+            <fieldset key={r.id} className="ais-row">
+              <legend>{r.label}</legend>
+              <Num label="Kolikrát týdně" value={r.n} set={(v) => edit(r.id, 'n', v)} max={1000} />
+              <Num label="Minut dnes" value={r.before} set={(v) => edit(r.id, 'before', v)} max={600} step={0.5} />
+              <Num label="Minut s AI" value={r.after} set={(v) => edit(r.id, 'after', v)} max={600} step={0.5} />
+            </fieldset>
           ))}
         </div>
-      </fieldset>
+      )}
+
+      <div className="calc-inputs">
+        <Num label="Cena hodiny práce (Kč)" value={rate} set={setRate} max={5000} step={50} />
+        <Num label="AI nástroje měsíčně (Kč)" value={aiCost} set={setAiCost} max={100000} step={100} />
+        <Num label="Nastavení a zaučení (h)" value={setupH} set={setSetupH} max={500} />
+      </div>
 
       <div className="calc-out" aria-live="polite">
         <dl className="calc-grid ais-grid">
@@ -111,8 +123,8 @@ export default function AiSavings() {
             <dd>{num(Math.round(value / 100) * 100)} Kč</dd>
           </div>
           <div>
-            <dt>Licence</dt>
-            <dd>{num(cost)} Kč</dd>
+            <dt>AI nástroje</dt>
+            <dd>{num(aiCost)} Kč</dd>
           </div>
           <div>
             <dt>Čistý přínos</dt>
@@ -120,17 +132,18 @@ export default function AiSavings() {
           </div>
         </dl>
         <div className="ais-bar" aria-hidden="true">
-          <span className="cost" style={{ width: `${Math.min(100, (cost / Math.max(value, cost, 1)) * 100)}%` }} />
-          <span className="val" style={{ width: `${Math.min(100, (value / Math.max(value, cost, 1)) * 100)}%` }} />
+          <span className="cost" style={{ width: `${Math.min(100, (aiCost / Math.max(value, aiCost, 1)) * 100)}%` }} />
+          <span className="val" style={{ width: `${Math.min(100, (value / Math.max(value, aiCost, 1)) * 100)}%` }} />
         </div>
         <p className="calc-note">
-          {hoursWeek === 0
-            ? 'Vyberte aspoň jednu úlohu nebo doplňte hodiny.'
-            : net <= 0
-              ? 'Při těchhle číslech se licence pro všechny nevyplatí. Začněte s menší skupinou lidí, kteří na takových úlohách tráví nejvíc času.'
-              : `Zaučení (${num(people * training)} h práce týmu) se vrátí asi za ${payback < 1 ? 'necelý měsíc' : `${num(Math.ceil(payback))} ${Math.ceil(payback) < 5 ? 'měsíce' : 'měsíců'}`}.`}{' '}
-          Odhad počítá jen s časem. Na začátku volte spíš nižší úsporu: lidé se s AI teprve učí a část času padne na
-          kontrolu výsledků.
+          {rows.length === 0
+            ? 'Vyberte aspoň jednu úlohu.'
+            : savedMonth < 1
+              ? 'U těchhle čísel AI skoro nic neušetří. Zkuste úlohu, která se opakuje častěji.'
+              : net <= 0
+                ? `Ušetřený čas zatím nepokryje náklady na AI. Začněte jednou úlohou a jen s lidmi, kteří ji dělají nejčastěji.`
+                : `Za rok je to asi ${num(Math.round(savedMonth * 12))} hodin, tedy ${num(yearDays)} ${days(yearDays)}. Nejvíc přinese ${top.label.toLowerCase()} (${num(Math.round(top.saved))} h měsíčně). Nastavení a zaučení se vrátí ${payback < 1 ? 'během prvního měsíce' : `asi za ${num(Math.ceil(payback))} ${months(Math.ceil(payback))}`}.`}{' '}
+          Výchozí čísla jsou můj odhad pro malou firmu, přepište je podle sebe. Nejpřesnější je jednu úlohu týden stopovat.
         </p>
       </div>
     </div>

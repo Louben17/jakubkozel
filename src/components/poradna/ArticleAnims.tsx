@@ -654,7 +654,7 @@ export function AgentLoopAnim() {
   } else tok = [lerp(AG_X[2], AG_X[3], seg(0.64, 0.72)), AG_Y];
   const onArc = t >= 0.5 && t < 0.62;
 
-  const ctx = ['ceník', 'e-maily', 'postupy'];
+  const ctx = ['ceník', 'vzory', 'postupy'];
   const draft = easeOut(ramp(t, 0.3, 0.38));
   const fixed = ramp(t, 0.6, 0.64);
   const no = easeBack(ramp(t, 0.46, 0.5)) * (1 - ramp(t, 0.52, 0.56));

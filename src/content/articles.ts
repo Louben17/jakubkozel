@@ -55,8 +55,8 @@ export const ARTICLES: Article[] = [
     title: 'Proč vám AI píše nepoužitelné texty: jak psát prompty, které fungují',
     short: 'Jak psát prompty',
     description:
-      'AI píše obecné texty, když dostane obecné zadání. Šest věcí, které patří do promptu, příklad před a po, triky lidí, co s AI pracují denně, a skládačka zadání pro ChatGPT, Claude, Gemini i Copilot.',
-    lead: '„Napiš e-mail zákazníkovi“ dá text, který by mohla poslat jakákoli firma. Stačí přidat pár údajů a AI napíše něco, co odešlete skoro bez úprav. Jak na to, s příkladem a skládačkou zadání.',
+      'AI píše obecné texty, když dostane obecné zadání. Šest věcí, které patří do promptu, příklad před a po, jak z dobrého zadání udělat šablonu pro opakovanou práci, a skládačka zadání pro ChatGPT, Claude, Gemini i Copilot.',
+    lead: '„Napiš popis produktu“ dá text, který by mohl stát v kterémkoli e-shopu. S pár údaji navíc AI napíše něco, co stačí přečíst a vložit. A když zadání uložíte jako šablonu, ušetří vám čas u každého dalšího produktu.',
     service: 'ai',
     published: '2026-12-01',
     minutes: 7,
@@ -86,11 +86,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'ai-ve-firme',
-    title: 'AI ve firmě: jak zavést umělou inteligenci krok za krokem',
+    title: 'AI ve firmě: kde opravdu ušetří čas a jak ji zavést krok za krokem',
     short: 'AI ve firmě',
     description:
-      'Jak zavést AI v malé firmě: výběr úloh, pravidla pro data, ChatGPT, Claude, Gemini nebo Copilot, zkušební provoz, školení lidí a povinnosti podle AI Actu. Postup podle toho, jak s AI pracují vývojáři, a kalkulačka přínosu.',
-    lead: 'Podle ČSÚ letos používá AI 35 % českých firem s deseti a více zaměstnanci. Většina začne tím, že lidem koupí licence. Líp funguje postup, který používají vývojáři: malé úkoly, dobré podklady a kontrola každého výsledku.',
+      'Kde AI v malé firmě opravdu šetří: opakovaná práce s doklady, tabulkami a nabídkami. Modelové příklady úspory, kalkulačka na vašich úlohách, postup zavedení v pěti krocích, výběr nástroje a povinnosti podle AI Actu.',
+    lead: 'Že AI napíše e-mail, už nikoho nepřekvapí. Skutečná úspora je v práci, kterou někdo dělá třicetkrát týdně stejně: přepis objednávek, popisky produktů, nabídky z ceníku. Jak takové úlohy najít, změřit a předat AI.',
     service: 'ai',
     published: '2026-12-01',
     minutes: 8,
@@ -98,7 +98,11 @@ export const ARTICLES: Article[] = [
     faq: [
       {
         q: 'Jak začít s AI ve firmě?',
-        a: 'Vyberte dvě až tři opakované úlohy, na kterých lidé tráví hodně času, a sepište pravidla, co do AI smí a co ne. Pak jeden nástroj s firemním tarifem čtyři až šest týdnů zkoušejte s malou skupinou a měřte, kolik času ušetří.',
+        a: 'Vyberte jednu úlohu, která se opakuje aspoň několikrát týdně, a týden měřte, kolik času zabere. Sepište pravidla, co do AI smí a co ne, připravte podklady a vzor a měsíc to zkoušejte s lidmi, kteří úlohu dělají nejčastěji. Pak změřte znovu.',
+      },
+      {
+        q: 'Na čem AI ve firmě ušetří nejvíc času?',
+        a: 'Na opakované práci s jasným vstupem a výstupem, kterou jde rychle zkontrolovat. Typicky přepis objednávek a faktur z PDF do systému, popisky produktů z parametrů, nabídky podle ceníku, pravidelné reporty z tabulek nebo dohledávání ve smlouvách a směrnicích.',
       },
       {
         q: 'Který AI nástroj je pro firmu nejlepší?',
@@ -114,7 +118,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: 'Kolik stojí zavedení AI ve firmě?',
-        a: 'Firemní tarify běžných AI asistentů stojí obvykle stovky korun na osobu měsíčně. K tomu připočtěte čas na zaučení, zhruba jeden pracovní den na člověka. Kolik se vrátí, spočítáte v kalkulačce v článku.',
+        a: 'Firemní tarify běžných AI asistentů stojí obvykle stovky korun na osobu měsíčně. K tomu připočtěte čas na zaučení, zhruba jeden pracovní den na člověka. Kolik se vrátí, spočítáte v kalkulačce v článku na vlastních úlohách.',
       },
     ],
   },

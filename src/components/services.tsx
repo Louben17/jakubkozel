@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import {
   FaBook, FaBoxOpen, FaBullhorn, FaFileAlt, FaFont, FaIdCard, FaLaptopCode, FaLayerGroup, FaMobileAlt,
   FaNewspaper, FaPalette, FaPenNib, FaPrint, FaRocket, FaSearch, FaShoppingCart, FaSwatchbook, FaUsers,
-  FaBalanceScale, FaChalkboardTeacher, FaCogs, FaComments, FaMagic, FaRobot,
+  FaBalanceScale, FaChalkboardTeacher, FaCogs, FaComments, FaRobot, FaStopwatch,
 } from 'react-icons/fa';
 import { AiAnim, DtpAnim, GrafikaAnim, PrintAnim, WebAnim } from './home/Illustrations';
 
@@ -269,8 +269,8 @@ export const SERVICES: Service[] = [
     no: '05',
     label: 'AI',
     title: 'AI pro firmy',
-    lead: 'Školení a zavedení umělé inteligence ve firmě. Aby ji lidé používali bezpečně a tam, kde opravdu ušetří čas.',
-    items: ['Školení týmů', 'AI asistenti', 'Automatizace', 'Pravidla a AI Act'],
+    lead: 'Najdu ve vaší firmě práci, která se pořád opakuje, a pomůžu ji předat AI. Nejdřív spočítáme, kolik vás stojí dnes, a po měsíci, kolik jste ušetřili.',
+    items: ['Opakované úlohy', 'Školení týmů', 'Automatizace', 'Pravidla a AI Act'],
     href: '/ai-pro-firmy',
     cta: 'Více o AI',
     bg: '#EFE3FB',
@@ -280,29 +280,29 @@ export const SERVICES: Service[] = [
     Anim: AiAnim,
     tiles: [
       {
-        title: 'Školení pro tým',
-        description: 'Praktický workshop na vašich úkolech: jak AI zadávat práci, kde chybuje a co do ní nevkládat.',
+        title: 'Kde utíká čas',
+        description: 'Projdeme s lidmi, co dělají každý týden pořád stejně, a změříme to. Teprve pak víme, kde se AI vyplatí a kde ne.',
+        icon: <FaStopwatch />,
+      },
+      {
+        title: 'Školení na vaší práci',
+        description: 'Žádná obecná přednáška. Každý si AI vyzkouší na úloze, kterou zítra dělá znovu, a odnese si hotové zadání.',
         icon: <FaChalkboardTeacher />,
+      },
+      {
+        title: 'Firemní AI asistent',
+        description: 'Asistent s vaším ceníkem, číselníkem a vzory. Sestaví nabídku nebo popisek tak, jak je u vás zvykem.',
+        icon: <FaRobot />,
+      },
+      {
+        title: 'Automatizace',
+        description: 'Objednávky z PDF do tabulky, popisky produktů z parametrů, týdenní report. Propojím AI s nástroji, které už máte.',
+        icon: <FaCogs />,
       },
       {
         title: 'Výběr nástrojů',
         description: 'ChatGPT, Claude, Gemini, nebo Copilot? Doporučím podle práce, rozpočtu a toho, kde mají zůstat data.',
         icon: <FaComments />,
-      },
-      {
-        title: 'Firemní AI asistent',
-        description: 'Asistent, který zná vaše dokumenty, ceník a postupy a odpovídá podle nich, ne podle internetu.',
-        icon: <FaRobot />,
-      },
-      {
-        title: 'Automatizace',
-        description: 'Opakovanou práci, jako je třídění poptávek, přepisy nebo odpovědi na e-maily, propojím s AI a vašimi nástroji.',
-        icon: <FaCogs />,
-      },
-      {
-        title: 'AI v tvorbě obsahu',
-        description: 'Texty, obrázky a podklady pro web a tiskoviny rychleji. Výsledek ale pořád hlídá grafik.',
-        icon: <FaMagic />,
       },
       {
         title: 'Pravidla a AI Act',
@@ -330,11 +330,11 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: 'Pro koho je školení určené?',
-        a: 'Pro malé a střední firmy a týmy, které s AI začínají nebo ji používají nahodile. Technické znalosti nejsou potřeba. Pracujeme na úkolech, které ve firmě opravdu děláte.',
+        a: 'Pro malé a střední firmy, kde lidé tráví hodiny týdně opakovanou prací: přepisují doklady, skládají nabídky, píšou popisky nebo reporty. Technické znalosti nejsou potřeba.',
       },
       {
         q: 'Jak školení probíhá?',
-        a: 'Nejdřív krátký rozhovor o tom, co ve firmě děláte a kde ztrácíte čas. Pak workshop u vás nebo online, kde si každý vyzkouší AI na vlastní práci. Na konci dostanete pravidla používání a sadu ověřených zadání.',
+        a: 'Začínáme rozhovorem o tom, co se u vás opakuje a kolik času to zabírá. Vybereme jednu nebo dvě úlohy a změříme je. Pak workshop u vás nebo online, kde si to lidé vyzkouší na vlastní práci. Odnesete si pravidla používání, hotová zadání a po měsíci srovnání, kolik času jste ušetřili.',
       },
       {
         q: 'Nebudou naše data sloužit k trénování AI?',
@@ -343,6 +343,10 @@ export const SERVICES: Service[] = [
       {
         q: 'Musíme kvůli AI Actu něco udělat?',
         a: 'Běžné používání chatbotů a asistentů do vysoce rizikových kategorií nepatří. Firma ale má zajistit, aby lidé, kteří s AI pracují, rozuměli jejím možnostem a rizikům. Pokud na webu běží chatbot, musí být jasné, že zákazník mluví s AI.',
+      },
+      {
+        q: 'Jak poznáme, že se to vyplatilo?',
+        a: 'Změříme to. Před začátkem zapíšeme, kolikrát týdně se úloha dělá a jak dlouho trvá, a po měsíci totéž znovu. Rozdíl v hodinách a korunách pak vidíte černé na bílém. Když vyjde, že AI na nějaké úloze nepomůže, řeknu vám to.',
       },
       {
         q: 'Kolik to stojí?',

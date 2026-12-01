@@ -4,20 +4,28 @@ import { useState } from 'react';
 
 const TASKS = [
   {
-    id: 'mail',
-    label: 'Odpověď zákazníkovi',
-    task: 'Napiš odpověď na e-mail zákazníka.',
-    who: 'zákazník, který si stěžuje na zpožděnou dodávku',
-    goal: 'aby zákazník zůstal a věděl, kdy zboží dostane',
-    facts: 'zboží odešlo dnes, doručení do 2 dnů, jako omluvu dostane dopravu zdarma na příští objednávku',
-  },
-  {
     id: 'product',
     label: 'Popis produktu',
     task: 'Napiš popis produktu do e-shopu.',
-    who: 'lidé, kteří hledají dárek a produkt neznají',
-    goal: 'aby z popisu poznali, pro koho je a proč ho koupit',
-    facts: 'ručně šitá kožená peněženka, 8 přihrádek na karty, vyrobeno v Česku, záruka 3 roky',
+    who: 'rodič, který hledá pláštěnku pro dítě do školky',
+    goal: 'aby poznal, jestli pláštěnka vydrží každodenní nošení a jakou velikost vybrat',
+    facts: 'vodní sloupec 5 000 mm, podlepené švy, reflexní pruhy, velikosti 98–128, praní na 30 °C',
+  },
+  {
+    id: 'offer',
+    label: 'Cenová nabídka',
+    task: 'Z poptávky a ceníku sestav cenovou nabídku s krátkým průvodním textem.',
+    who: 'majitel restaurace, který poptává 500 letáků a 2 roll-upy',
+    goal: 'aby rozuměl, co za jakou cenu dostane, a nabídku potvrdil',
+    facts: 'ceny ber jen z vloženého ceníku, dodání do 10 pracovních dnů, platnost nabídky 14 dní',
+  },
+  {
+    id: 'report',
+    label: 'Shrnutí reportu',
+    task: 'Z vložené tabulky napiš shrnutí týdenního reportu pro vedení.',
+    who: 'majitel firmy, který má na report dvě minuty',
+    goal: 'aby věděl, co se proti minulému týdnu změnilo a kde má zasáhnout',
+    facts: 'vycházej jen z čísel v tabulce, porovnej s minulým týdnem, zvýrazni položky pod minimem skladu',
   },
   {
     id: 'post',
@@ -26,14 +34,6 @@ const TASKS = [
     who: 'stálí zákazníci kavárny z okolí',
     goal: 'aby přišli ochutnat nové podzimní menu',
     facts: 'od pondělí dýňový koláč a horká čokoláda s chilli, v úterý ochutnávka zdarma 14–17 h',
-  },
-  {
-    id: 'offer',
-    label: 'Cenová nabídka',
-    task: 'Napiš průvodní text k cenové nabídce.',
-    who: 'majitel restaurace, který poptává nový web',
-    goal: 'aby rozuměl, co dostane, a ozval se',
-    facts: 'web s menu a rezervacemi, hotovo do 6 týdnů, cena v příloze, první konzultace zdarma',
   },
 ];
 
@@ -46,14 +46,14 @@ const LENGTHS = [
 
 // Skládačka zadání pro AI: úkol, čtenář, cíl, fakta, tón, délka a co vynechat
 export default function PromptBuilder() {
-  const [taskId, setTaskId] = useState('mail');
+  const [taskId, setTaskId] = useState('product');
   const t = TASKS.find((x) => x.id === taskId)!;
   const [who, setWho] = useState(t.who);
   const [goal, setGoal] = useState(t.goal);
   const [facts, setFacts] = useState(t.facts);
   const [tone, setTone] = useState('přátelský');
   const [len, setLen] = useState('kratky');
-  const [avoid, setAvoid] = useState('frází jako „Vážený zákazníku“ a vykřičníků');
+  const [avoid, setAvoid] = useState('prázdných frází, superlativů a vykřičníků');
   const [ask, setAsk] = useState(true);
   const [copied, setCopied] = useState(false);
 

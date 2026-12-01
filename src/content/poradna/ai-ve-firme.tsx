@@ -3,11 +3,45 @@ import AiSavings from '@/components/poradna/AiSavings';
 import { AgentLoopAnim, AnimFigure } from '@/components/poradna/ArticleAnims';
 import { Callout, Photo } from './parts';
 
+// Modelové příklady (rozpětí z běžné praxe malé firmy), ne měření u konkrétního klienta
+const EXAMPLES = [
+  {
+    task: 'Objednávky a faktury z PDF do systému',
+    before: '5–8 min na doklad',
+    after: '1–2 min',
+    human: 'Projde tabulku, kterou AI vytáhla, a opraví sporné řádky.',
+  },
+  {
+    task: 'Popisky produktů do e-shopu',
+    before: '20–30 min na produkt',
+    after: '5–8 min',
+    human: 'Doplní, co se z parametrů vyčíst nedá, a pohlídá fakta.',
+  },
+  {
+    task: 'Cenová nabídka z poptávky a ceníku',
+    before: '30–60 min',
+    after: '10–20 min',
+    human: 'Zkontroluje ceny, slevy a termíny, pak nabídku podepíše.',
+  },
+  {
+    task: 'Pravidelný report z několika tabulek',
+    before: '1–2 h týdně',
+    after: '20–30 min',
+    human: 'Přečte souhrn a dopíše, co z čísel plyne.',
+  },
+  {
+    task: 'Dohledání ve smlouvách a směrnicích',
+    before: '10–15 min na dotaz',
+    after: '2–3 min',
+    human: 'Otevře odkázaný odstavec a ověří, že tam opravdu je.',
+  },
+];
+
 const TOOLS = [
   { name: 'Microsoft 365 Copilot', when: 'Firma pracuje ve Wordu, Excelu, Outlooku a Teams.', note: 'Vidí do dokumentů a pošty, ke kterým má uživatel přístup.' },
   { name: 'Gemini', when: 'Firma používá Google Workspace (Gmail, Dokumenty, Disk).', note: 'Součástí firemních tarifů Workspace.' },
   { name: 'ChatGPT', when: 'Univerzální asistent na texty, tabulky, obrázky a analýzy.', note: 'Vlastní asistenti pro opakované úlohy, napojení na další aplikace.' },
-  { name: 'Claude', when: 'Dlouhé dokumenty, smlouvy, psaní a práce s kódem.', note: 'Projekty se sdílenými podklady pro celý tým.' },
+  { name: 'Claude', when: 'Dlouhé dokumenty, smlouvy, tabulky a práce s kódem.', note: 'Projekty se sdílenými podklady pro celý tým.' },
   { name: 'Le Chat (Mistral)', when: 'Firma chce poskytovatele se sídlem v EU.', note: 'Francouzská společnost, firemní tarify i provoz na vlastních serverech.' },
 ];
 
@@ -16,16 +50,16 @@ export default function AiVeFirme() {
     <>
       <ul className="toc" aria-label="Obsah článku">
         <li>
-          <a href="#vyvojari">Jak to dělají vývojáři</a>
+          <a href="#kde-setri">Kde AI opravdu šetří</a>
         </li>
         <li>
-          <a href="#postup">Postup v šesti krocích</a>
+          <a href="#kalkulacka">Spočítejte si to</a>
+        </li>
+        <li>
+          <a href="#postup">Postup v pěti krocích</a>
         </li>
         <li>
           <a href="#nastroje">Který nástroj</a>
-        </li>
-        <li>
-          <a href="#kalkulacka">Vyplatí se to?</a>
         </li>
         <li>
           <a href="#chyby">Nejčastější chyby</a>
@@ -36,90 +70,109 @@ export default function AiVeFirme() {
       </ul>
 
       <p>
-        Umělou inteligenci letos používá <strong>35 % českých firem</strong> s deseti a více zaměstnanci, dvakrát víc
-        než loni. Mezi velkými firmami jsou to skoro tři čtvrtiny, mezi malými necelá třetina (ČSÚ, listopad 2026).
-        Nejčastěji firmy AI používají na psaní textů a kódu. Jestli ale opravdu šetří čas, rozhoduje hlavně to, jak ji
-        do práce zapojí. Samotné licence na to nestačí.
+        Když se o AI ve firmě mluví, skoro vždycky padne příklad s e-mailem. AI ho napíše za vás, hezky a zdvořile.
+        Jenže to umí každý po pěti minutách a firmě to za měsíc ušetří pár hodin, které nikdo nezměří. Skutečné peníze
+        leží jinde: v práci, kterou někdo dělá třicetkrát týdně pořád stejně. Přepisuje objednávky z PDF do systému,
+        skládá nabídky z ceníku, píše popisky ke stovkám produktů nebo každý pátek lepí report z pěti tabulek.
       </p>
-
-      <AnimFigure caption="Vývojáři s AI pracují ve smyčce: zadání, podklady, návrh od AI a kontrola člověkem. Když výsledek nesedí, vrátí ho k opravě.">
-        <AgentLoopAnim />
-      </AnimFigure>
-
-      <h2 id="vyvojari">Co se firmy můžou naučit od programátorů</h2>
       <p>
-        Programátoři pracují s AI nejdéle. Podle průzkumu Stack Overflow z roku 2026 používají dvě třetiny vývojářů
-        AI asistenty nebo agenty na psaní kódu. Agent je AI, která sama otevře soubory, spustí program, opraví chybu a
-        výsledek předloží ke schválení. Postupně si vyzkoušeli, co funguje, a dá se to přenést i do kanceláře, obchodu
-        nebo dílny. Sám tak stavím weby, včetně tohoto.
+        Podle ČSÚ letos AI používá <strong>35 % českých firem</strong> s deseti a více zaměstnanci, dvakrát víc než
+        loni (listopad 2026). Většina ji ale používá na psaní textů. Já bych začal u té nudné, opakované práce. Tam se
+        dá spočítat, kolik stojí dnes a kolik s AI, a rozdíl je vidět už po prvním měsíci.
       </p>
+
+      <h2 id="kde-setri">Kde AI ve firmě opravdu ušetří čas</h2>
+      <p>Hledejte úlohy, které splní čtyři věci zároveň:</p>
       <ul>
-        <li>
-          Vývojář do projektu uloží soubor s pravidly: jak je kód organizovaný, co se nesmí měnit, jak se testuje. AI si
-          ho přečte před každým úkolem. Firma může mít totéž: dokument s ceníkem, tónem komunikace, častými dotazy a
-          postupy, který dostane AI pokaždé jako podklad.
-        </li>
-        <li>
-          Úkoly zadávají po malých kouscích. „Napiš odpověď na tuhle reklamaci podle našich obchodních podmínek“ funguje
-          líp než „vyřiď poštu“.
-        </li>
-        <li>
-          Nic nejde ven bez kontroly. AI navrhne změnu, člověk ji projde a schválí, nebo vrátí s připomínkou. V kanceláři
-          to znamená, že nabídku, e-mail nebo text na web vždycky čte člověk, než odejde.
-        </li>
-        <li>
-          AI napojují na nástroje přes otevřený standard MCP (Model Context Protocol). Dnes ho podporují všichni velcí
-          poskytovatelé. Stejně se AI připojí na firemní e-mail, kalendář, sdílený disk nebo CRM a pracuje pak
-          s vašimi daty.
-        </li>
+        <li>Opakují se aspoň několikrát týdně, ideálně denně.</li>
+        <li>Mají jasný vstup a výstup. Třeba PDF objednávka na vstupu, řádky v tabulce na výstupu.</li>
+        <li>Výsledek jde rychle zkontrolovat. Kontrola trvá zlomek času, který by zabrala ruční práce.</li>
+        <li>Dnes je dělá člověk ručně a upřímně ho to nebaví.</li>
       </ul>
-
-      <h2 id="postup">Jak zavést AI ve firmě v šesti krocích</h2>
-      <h3>1. Vyberte úlohy, ne nástroj</h3>
       <p>
-        Projděte s lidmi, na čem tráví čas. Hledejte práci, která se opakuje, je v ní hodně textu a výsledek jde snadno
-        zkontrolovat: odpovědi na dotazy zákazníků, popisky produktů, nabídky podle vzoru, zápisy z porad, překlady,
-        hledání ve směrnicích a smlouvách. Pro začátek stačí dvě až tři takové úlohy.
+        Pár typických příkladů z malých firem. Čísla jsou orientační rozpětí, ne měření u konkrétního klienta. U vás
+        můžou vyjít jinak, a proto se vyplatí je změřit.
+      </p>
+      <div className="table-wrap">
+        <table className="fmt-table">
+          <caption>Opakované úlohy, kde AI šetří nejvíc (modelové příklady)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Úloha</th>
+              <th scope="col">Dnes</th>
+              <th scope="col">S AI a kontrolou</th>
+              <th scope="col">Co dělá člověk</th>
+            </tr>
+          </thead>
+          <tbody>
+            {EXAMPLES.map((e) => (
+              <tr key={e.task}>
+                <th scope="row">{e.task}</th>
+                <td>{e.before}</td>
+                <td>{e.after}</td>
+                <td>{e.human}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Všimněte si posledního sloupce. Člověk z práce nezmizí, jen přestane přepisovat a začne kontrolovat. U dokladů,
+        kterých je třicet týdně, z toho za měsíc vychází zhruba deset hodin. To je rozdíl, který pozná i účetní.
       </p>
       <Photo
         src="/poradna/ai-ve-firme-3.webp"
         alt="Ruka lepí tyrkysový papírek na tabuli s rozkresleným firemním postupem z barevných lepicích papírků a šipek"
-        caption="Nejdřív si rozkreslete, jak práce ve firmě teče. Místa pro AI pak najdete snadno."
+        caption="Rozkreslete si, kudy ve firmě teče práce. Místa, kde se pořád dokola přepisuje, pak najdete hned."
       />
+
+      <h2 id="kalkulacka">Spočítejte si to na vlastních úlohách</h2>
+      <p>
+        Vyberte úlohy, které se u vás opakují, a přepište čísla podle sebe: kolikrát týdně je děláte, kolik minut to
+        trvá dnes a kolik by trvalo s AI včetně kontroly. Kalkulačka spočítá ušetřené hodiny, porovná je s cenou
+        nástrojů a ukáže, kdy se vrátí čas strávený nastavením.
+      </p>
+      <AiSavings />
+
+      <h2 id="postup">Jak AI zavést v pěti krocích</h2>
+      <h3>1. Vyberte jednu úlohu a týden ji stopujte</h3>
+      <p>
+        Začněte jednou konkrétní prací. Týden zapisujte, kolikrát se udělala a jak dlouho trvala. Bez tohohle čísla nebudete za měsíc vědět, jestli AI něco přinesla, nebo jen působí moderně.
+      </p>
       <h3>2. Sepište pravidla pro data</h3>
       <p>
-        Jedna strana textu stačí. Co do AI smí (veřejné informace, vlastní texty, anonymizované dokumenty), co ne
-        (hesla, rodná čísla, zdravotní údaje, dokumenty pod smlouvou o mlčenlivosti) a že pracovní věci patří jen do
-        firemního účtu. Bez pravidel lidé použijí osobní bezplatné účty a firma pak neví, kde její data jsou.
+        Stačí jedna strana. Co do AI smí (veřejné informace, vlastní texty, ceník), co jen anonymizované (údaje
+        zákazníků) a co nikdy (hesla, rodná čísla, dokumenty pod mlčenlivostí). Bez pravidel lidé sáhnou po osobních
+        bezplatných účtech a firma pak neví, kde její data skončila. Podrobněji v článku{' '}
+        <Link href="/poradna/co-nevkladat-do-ai">Co do ChatGPT nikdy nevkládat</Link>.
       </p>
-      <h3>3. Vyberte nástroj a firemní tarif</h3>
+      <h3>3. Připravte podklady a vzor</h3>
       <p>
-        Podle toho, v čem už pracujete. Přehled je v další kapitole. Firemní tarif se od osobního liší hlavně tím, že
-        poskytovatel podle podmínek nepoužívá vaše data k trénování, správce vidí uživatele a může účty zrušit.
+        Tohle jsem okoukal od programátorů, kteří s AI pracují nejdéle. Do každého projektu si uloží soubor s pravidly
+        a AI si ho přečte před každým úkolem. Ve firmě je to dokument s ceníkem, číselníkem produktů, postupem a dvěma
+        třemi povedenými výstupy jako vzorem. Sám takhle stavím weby, včetně tohoto. Dobře připravené podklady udělají
+        víc než výběr nejdražšího nástroje.
       </p>
-      <h3>4. Zkušební provoz na čtyři až šest týdnů</h3>
+      <AnimFigure caption="Pracovní smyčka s AI: zadání, podklady, návrh od AI a kontrola člověkem. Když výsledek nesedí, jde zpátky k opravě.">
+        <AgentLoopAnim />
+      </AnimFigure>
+      <h3>4. Čtyři týdny zkoušejte a znovu změřte</h3>
       <p>
-        Začněte se třemi až pěti lidmi, kteří na vybraných úlohách tráví nejvíc času a chtějí to zkusit. Na začátku si
-        změřte, kolik jim úloha trvá, a na konci znovu. Sbírejte zadání, která fungovala. Z nich vznikne firemní sada
-        vzorů pro ostatní.
+        Zapojte dva tři lidi, kteří úlohu dělají nejčastěji. Po měsíci změřte totéž co na začátku. Vyšlo to? Přidejte
+        další úlohu. Nevyšlo? Většinou chybí podklady nebo je zadání moc obecné, viz článek{' '}
+        <Link href="/poradna/jak-psat-prompty">Jak psát prompty</Link>.
       </p>
-      <h3>5. Proškolte lidi na jejich vlastní práci</h3>
+      <h3>5. Až potom automatizujte</h3>
       <p>
-        Obecná přednáška o AI pomůže málokomu. Lidé se nejrychleji naučí na úlohách, které dělají každý den: jak dát AI
-        podklady, jak zadání upřesnit a jak poznat, že si AI něco vymyslela. Dobré zadání pro AI se nápadně podobá
-        dobrému zadání pro grafika, viz článek <Link href="/poradna/zadani-pro-grafika">Zadání pro grafika</Link>.
-      </p>
-      <h3>6. Rozšiřte a propojte</h3>
-      <p>
-        Když zkušební provoz vyjde, přidejte další lidi a úlohy. Teprve pak má smysl automatizovat: asistent, který
-        odpovídá z firemních dokumentů, třídění poptávek z formuláře na webu nebo návrhy odpovědí přímo v e-mailu.
-        Automatizujte jen postup, který už funguje ručně.
+        Když postup funguje ručně, dá se propojit napřímo. AI si objednávku vezme z e-mailu sama a do systému ji jen
+        připraví ke schválení. Napojení na e-mail, sdílený disk, e-shop nebo CRM dnes jde přes otevřený standard MCP,
+        který podporují všichni velcí poskytovatelé. Automatizace nefungujícího postupu ale jen zrychlí chyby.
       </p>
 
       <h2 id="nastroje">Který AI nástroj vybrat</h2>
       <p>
-        Modely se zlepšují každých pár měsíců a pořadí v testech se mění. Pro běžnou firemní práci jsou všichni velcí
-        poskytovatelé dost dobří. Víc rozhoduje, jak nástroj zapadne do programů, které už používáte.
+        Pro běžnou firemní práci jsou dnes dost dobří všichni velcí poskytovatelé a pořadí v testech se mění každých
+        pár měsíců. Víc rozhoduje, jak nástroj zapadne do programů, ve kterých už pracujete.
       </p>
       <div className="table-wrap">
         <table className="fmt-table">
@@ -143,66 +196,60 @@ export default function AiVeFirme() {
         </table>
       </div>
       <p>
-        Nemusíte se rozhodnout navždy. Měsíční firemní tarify jde zrušit a podklady, které si připravíte (pravidla,
-        vzory zadání, dokument o firmě), fungují s kterýmkoli nástrojem.
+        Na celý život se rozhodovat nemusíte. Měsíční firemní tarify jde zrušit a podklady z kroku 3 fungují
+        s kterýmkoli nástrojem.
       </p>
       <Photo
         src="/poradna/ai-ve-firme-2.webp"
         alt="Žena pracuje na notebooku s AI asistentem otevřeným vedle dokumentu, na stole leží vytištěné faktury a ceník"
-        caption="AI odpovídá nejlíp, když má po ruce vaše podklady: ceník, obchodní podmínky a vzorové odpovědi."
+        caption="Faktury, ceník a vzorový výstup po ruce. S nimi AI dělá míň chyb než s holým zadáním."
       />
-
-      <h2 id="kalkulacka">Vyplatí se to? Kalkulačka přínosu AI</h2>
-      <p>
-        Vyberte úlohy, kolik lidí je dělá a kolik stojí hodina jejich práce. Kalkulačka spočítá ušetřený čas, porovná ho
-        s cenou licencí a ukáže, kdy se vrátí čas strávený zaučením.
-      </p>
-      <AiSavings />
 
       <h2 id="chyby">Nejčastější chyby při zavádění AI</h2>
       <ul>
         <li>
-          Licence pro všechny, ale žádné úlohy. Lidé AI párkrát vyzkouší, výsledek je průměrný a za měsíc ji nikdo
-          neotevře.
+          Začít tím nejviditelnějším. Psaní e-mailů a příspěvků se dobře předvádí, ale ušetří pár minut denně, které
+          nikdo nezměří. Opakovaná práce s doklady a tabulkami přinese víc.
         </li>
         <li>
-          Výsledky bez kontroly. AI umí věrohodně napsat neexistující číslo, paragraf nebo citaci. Čísla, ceny a právní
-          tvrzení vždycky ověřte.
+          Licence pro všechny, žádná konkrétní úloha. Lidé AI párkrát vyzkouší, výsledek je průměrný a za měsíc ji
+          nikdo neotevře.
         </li>
         <li>
-          Žádná pravidla. Lidé pak AI používají potají na osobních účtech, včetně dat zákazníků.
+          Nic neměřit. Bez čísla z prvního týdne se o přínosu jen debatuje a rozhodne ten, kdo mluví nejhlasitěji.
         </li>
         <li>
-          Čekání na dokonalý nástroj. Rozdíly mezi velkými asistenty jsou pro běžnou práci menší než rozdíl mezi dobrým
-          a špatným zadáním.
+          Výsledky bez kontroly. AI umí věrohodně napsat číslo, které neexistuje. Ceny, množství a právní tvrzení vždycky
+          ověřte.
         </li>
         <li>Automatizace chaosu. Když postup nefunguje ručně, AI ho jen zrychlí i s chybami.</li>
       </ul>
 
       <h2 id="ai-act">AI Act: co musí splnit běžná firma</h2>
       <p>
-        Evropský AI Act rozděluje použití AI podle rizika. Firma, která AI používá na texty, e-maily a dokumenty, patří
-        do nejmírnější skupiny. I tak se jí týkají dvě povinnosti:
+        Evropský AI Act dělí použití AI podle rizika. Firma, která AI používá na texty, tabulky a dokumenty, patří do
+        nejmírnější skupiny. I tak se jí týkají dvě povinnosti:
       </p>
       <ul>
         <li>
-          AI gramotnost. Od února 2025 musí firma zajistit, aby lidé, kteří s AI pracují, rozuměli jejím možnostem a
-          rizikům. Novela z roku 2026 tuhle povinnost zmírnila, ale nezrušila. Stačí školení a sepsaná pravidla.
+          AI gramotnost. Od února 2025 má firma zajistit, aby lidé, kteří s AI pracují, rozuměli jejím možnostem a
+          rizikům. Novela z roku 2026 povinnost zmírnila, ale nezrušila. Stačí školení a sepsaná pravidla.
         </li>
         <li>
-          Transparentnost. Od srpna 2026 musí být zákazníkovi jasné, že mluví s chatbotem a ne s člověkem. Uměle
-          vytvořené nebo upravené fotky a videa skutečných lidí a míst musí být označené.
+          Transparentnost. Od srpna 2026 musí být zákazníkovi jasné, že mluví s chatbotem, a uměle vytvořené nebo
+          upravené fotky a videa skutečných lidí a míst musí být označené.
         </li>
       </ul>
       <p>
-        Přísná pravidla pro vysoce rizikové systémy, například AI při výběru zaměstnanců, hodnocení zaměstnanců nebo
-        posuzování úvěrů, posunula novela na prosinec 2027. Pokud AI chcete použít právě na tohle, poraďte se s
-        právníkem. Tahle kapitola je přehled, ne právní rada.
+        Přísná pravidla pro vysoce rizikové systémy, například AI při výběru nebo hodnocení zaměstnanců či posuzování
+        úvěrů, posunula novela na prosinec 2027. Pokud chcete AI použít právě na tohle, poraďte se s právníkem. Tahle
+        kapitola je jen přehled.
       </p>
-      <Callout title="Chcete s tím pomoct?">
+      <Callout title="Kde u vás utíká nejvíc času?">
         <p>
-          Školení na vašich úlohách, výběr nástroje, pravidla pro data i firemního asistenta nad vašimi dokumenty
-          nabízím jako službu. Víc na stránce <Link href="/ai-pro-firmy">AI pro firmy</Link>.
+          Na krátkém hovoru projdeme, co se u vás pořád opakuje, a řeknu vám, jestli na tom AI něco ušetří a zhruba
+          kolik. Někdy vyjde, že skoro nic, a i to je dobré vědět dřív, než zaplatíte licence. Víc na stránce{' '}
+          <Link href="/ai-pro-firmy">AI pro firmy</Link>.
         </p>
       </Callout>
     </>

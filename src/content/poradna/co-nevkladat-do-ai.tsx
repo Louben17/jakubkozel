@@ -53,6 +53,11 @@ export default function CoNevkladatDoAi() {
         doby se nástroje i jejich podmínky hodně změnily, princip ale platí dál: co vložíte do bezplatné AI, už nemáte
         pod kontrolou.
       </p>
+      <p>
+        Pro firmy je to aktuálnější, než se zdá. AI nejvíc času ušetří na opakované práci s doklady, tedy
+        s objednávkami, fakturami, reklamacemi a nabídkami. Právě v nich jsou jména, adresy a ceny zákazníků. Než
+        AI do takové práce pustíte, vyplatí se mít jasno, co do ní smí a přes jaký účet.
+      </p>
 
       <AnimFigure caption="Pravidla fungují jako filtr: veřejné texty projdou, jména se nahradí zástupným textem, hesla zůstanou venku.">
         <DataFilterAnim />
@@ -129,12 +134,12 @@ export default function CoNevkladatDoAi() {
           celé jméno.
         </li>
       </ul>
-      <p>Tahle kapitola je přehled, ne právní rada. U citlivých dat se poraďte s pověřencem nebo právníkem.</p>
+      <p>Berte to jako přehled. U citlivých dat se poraďte s pověřencem pro ochranu osobních údajů nebo s právníkem.</p>
 
       <h2 id="pravidla">Pravidla používání AI pro tým na jednu stránku</h2>
       <p>
-        Zakázat AI obvykle nepomůže, lidé ji pak používají potají na osobních účtech. Funguje krátký dokument, který
-        každý pochopí za dvě minuty:
+        Zakázat AI obvykle nepomůže, lidé ji pak používají potají na osobních účtech. Líp funguje krátký dokument,
+        který každý pochopí za dvě minuty:
       </p>
       <ol>
         <li>Které nástroje smíme používat a že pracovní věci patří jen do firemního účtu.</li>
@@ -149,7 +154,8 @@ export default function CoNevkladatDoAi() {
       />
       <p>
         Pravidla a krátké školení jsou zároveň základ AI gramotnosti, kterou firmám ukládá AI Act. Víc v článku{' '}
-        <Link href="/poradna/ai-ve-firme">AI ve firmě</Link>. Jak z AI dostat použitelné texty, popisuje článek{' '}
+        <Link href="/poradna/ai-ve-firme">AI ve firmě</Link>, kde je i kalkulačka úspory na opakovaných úlohách. Jak
+        z AI dostat použitelné výstupy, popisuje článek{' '}
         <Link href="/poradna/jak-psat-prompty">Jak psát prompty</Link>.
       </p>
       <Callout title="Pravidla a školení na míru">

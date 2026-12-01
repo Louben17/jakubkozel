@@ -2,9 +2,9 @@ import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/components/seo';
 
 export const metadata = pageMetadata({
-  title: 'AI školení a zavedení AI ve firmě',
+  title: 'AI pro firmy: úspora času na opakované práci',
   description:
-    'Školení umělé inteligence pro firmy a týmy, výběr nástrojů (ChatGPT, Claude, Gemini, Copilot), firemní AI asistent nad vašimi dokumenty, automatizace a pravidla podle AI Actu. Jakub Kozel.',
+    'Zavedení AI tam, kde firmě opravdu ušetří čas: přepis dokladů, nabídky, popisky produktů, reporty. Změříme úsporu, proškolím tým na vlastní práci, nastavím asistenta, automatizaci a pravidla podle AI Actu. Jakub Kozel.',
   path: '/ai-pro-firmy',
 });
 
