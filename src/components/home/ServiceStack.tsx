@@ -69,7 +69,7 @@ export default function ServiceStack() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          Čtyři obory, jeden rukopis.
+          Pět oborů, jeden rukopis.
         </motion.h2>
       </div>
       <div ref={ref} className="stack">

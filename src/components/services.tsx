@@ -2,8 +2,9 @@ import type { ComponentType, ReactNode } from 'react';
 import {
   FaBook, FaBoxOpen, FaBullhorn, FaFileAlt, FaFont, FaIdCard, FaLaptopCode, FaLayerGroup, FaMobileAlt,
   FaNewspaper, FaPalette, FaPenNib, FaPrint, FaRocket, FaSearch, FaShoppingCart, FaSwatchbook, FaUsers,
+  FaBalanceScale, FaChalkboardTeacher, FaCogs, FaComments, FaMagic, FaRobot,
 } from 'react-icons/fa';
-import { DtpAnim, GrafikaAnim, PrintAnim, WebAnim } from './home/Illustrations';
+import { AiAnim, DtpAnim, GrafikaAnim, PrintAnim, WebAnim } from './home/Illustrations';
 
 export type Tile = { title: string; description: string; icon: ReactNode };
 
@@ -12,7 +13,7 @@ export type Photo = { src: string; alt: string; caption: string };
 export type Faq = { q: string; a: string };
 
 export type Service = {
-  slug: 'grafika' | 'dtp' | 'webdesign' | 'tiskoviny';
+  slug: 'grafika' | 'dtp' | 'webdesign' | 'tiskoviny' | 'ai';
   no: string;
   label: string; // krátký název do menu
   title: string;
@@ -261,6 +262,91 @@ export const SERVICES: Service[] = [
       {
         q: 'Pomůžete s výběrem papíru?',
         a: 'Ano. Doporučím papír i povrchovou úpravu podle účelu. Jinak se chová vizitka, jinak leták nebo obal.',
+      },
+    ],
+  },  {
+    slug: 'ai',
+    no: '05',
+    label: 'AI',
+    title: 'AI pro firmy',
+    lead: 'Školení a zavedení umělé inteligence ve firmě. Aby ji lidé používali bezpečně a tam, kde opravdu ušetří čas.',
+    items: ['Školení týmů', 'AI asistenti', 'Automatizace', 'Pravidla a AI Act'],
+    href: '/ai-pro-firmy',
+    cta: 'Více o AI',
+    bg: '#EFE3FB',
+    accent: '#9B5DE5',
+    ink: '#6B2FB3',
+    button: '#B48AF0',
+    Anim: AiAnim,
+    tiles: [
+      {
+        title: 'Školení pro tým',
+        description: 'Praktický workshop na vašich úkolech: jak AI zadávat práci, kde chybuje a co do ní nevkládat.',
+        icon: <FaChalkboardTeacher />,
+      },
+      {
+        title: 'Výběr nástrojů',
+        description: 'ChatGPT, Claude, Gemini, nebo Copilot? Doporučím podle práce, rozpočtu a toho, kde mají zůstat data.',
+        icon: <FaComments />,
+      },
+      {
+        title: 'Firemní AI asistent',
+        description: 'Asistent, který zná vaše dokumenty, ceník a postupy a odpovídá podle nich, ne podle internetu.',
+        icon: <FaRobot />,
+      },
+      {
+        title: 'Automatizace',
+        description: 'Opakovanou práci, jako je třídění poptávek, přepisy nebo odpovědi na e-maily, propojím s AI a vašimi nástroji.',
+        icon: <FaCogs />,
+      },
+      {
+        title: 'AI v tvorbě obsahu',
+        description: 'Texty, obrázky a podklady pro web a tiskoviny rychleji. Výsledek ale pořád hlídá grafik.',
+        icon: <FaMagic />,
+      },
+      {
+        title: 'Pravidla a AI Act',
+        description: 'Interní pravidla používání AI a základy AI gramotnosti, ke kterým firmy zavazuje evropský AI Act.',
+        icon: <FaBalanceScale />,
+      },
+    ],
+    gallery: [
+      {
+        src: '/portfolio/ai-1.webp',
+        alt: 'Workshop o umělé inteligenci v malé firmě: lidé u stolu s notebooky, na obrazovce schéma pracovního postupu',
+        caption: 'Školení na vašich úkolech',
+      },
+      {
+        src: '/portfolio/ai-2.webp',
+        alt: 'Notebook s otevřeným AI asistentem vedle vytištěného ceníku a poznámek na pracovním stole',
+        caption: 'Asistent nad vašimi podklady',
+      },
+      {
+        src: '/portfolio/ai-3.webp',
+        alt: 'Nástěnka s lepicími papírky, na kterých je rozkreslený firemní postup s místy pro AI',
+        caption: 'Kde AI ušetří čas',
+      },
+    ],
+    faq: [
+      {
+        q: 'Pro koho je školení určené?',
+        a: 'Pro malé a střední firmy a týmy, které s AI začínají nebo ji používají nahodile. Technické znalosti nejsou potřeba. Pracujeme na úkolech, které ve firmě opravdu děláte.',
+      },
+      {
+        q: 'Jak školení probíhá?',
+        a: 'Nejdřív krátký rozhovor o tom, co ve firmě děláte a kde ztrácíte čas. Pak workshop u vás nebo online, kde si každý vyzkouší AI na vlastní práci. Na konci dostanete pravidla používání a sadu ověřených zadání.',
+      },
+      {
+        q: 'Nebudou naše data sloužit k trénování AI?',
+        a: 'Firemní tarify velkých poskytovatelů podle svých podmínek data zákazníků k trénování nepoužívají. U bezplatných a osobních verzí to tak být nemusí. Pomůžu vybrat tarif a nastavit, co do AI patří a co ne.',
+      },
+      {
+        q: 'Musíme kvůli AI Actu něco udělat?',
+        a: 'Běžné používání chatbotů a asistentů do vysoce rizikových kategorií nepatří. Firma ale má zajistit, aby lidé, kteří s AI pracují, rozuměli jejím možnostem a rizikům. Pokud na webu běží chatbot, musí být jasné, že zákazník mluví s AI.',
+      },
+      {
+        q: 'Kolik to stojí?',
+        a: 'Podle rozsahu. Jinak se počítá jednorázové školení pro malý tým a jinak asistent napojený na vaše systémy. Po krátkém hovoru pošlu konkrétní nabídku.',
       },
     ],
   },

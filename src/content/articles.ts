@@ -17,6 +17,108 @@ export type Article = {
 // Poradna – jen metadata (těla článků jsou v ./poradna/*.tsx, ať se nenačítají do podstránek oborů)
 export const ARTICLES: Article[] = [
   {
+    slug: 'ai-ve-firme',
+    title: 'AI ve firmě: jak zavést umělou inteligenci krok za krokem',
+    short: 'AI ve firmě',
+    description:
+      'Jak zavést AI v malé firmě: výběr úloh, pravidla pro data, ChatGPT, Claude, Gemini nebo Copilot, zkušební provoz, školení lidí a povinnosti podle AI Actu. Postup podle toho, jak s AI pracují vývojáři, a kalkulačka přínosu.',
+    lead: 'Podle ČSÚ letos používá AI 35 % českých firem s deseti a více zaměstnanci. Většina začne tím, že lidem koupí licence. Líp funguje postup, který používají vývojáři: malé úkoly, dobré podklady a kontrola každého výsledku.',
+    service: 'ai',
+    published: '2026-12-01',
+    minutes: 8,
+    imageAlt: 'Žena a muž v malé firmě sedí u dřevěného stolu nad notebookem s otevřeným AI asistentem a společně procházejí odpověď',
+    faq: [
+      {
+        q: 'Jak začít s AI ve firmě?',
+        a: 'Vyberte dvě až tři opakované úlohy, na kterých lidé tráví hodně času, a sepište pravidla, co do AI smí a co ne. Pak jeden nástroj s firemním tarifem čtyři až šest týdnů zkoušejte s malou skupinou a měřte, kolik času ušetří.',
+      },
+      {
+        q: 'Který AI nástroj je pro firmu nejlepší?',
+        a: 'Záleží hlavně na tom, v čem firma pracuje. Kdo má Microsoft 365, vyzkouší Copilot, kdo Google Workspace, Gemini. Na samostatnou práci s texty a dokumenty se hodí ChatGPT nebo Claude. Důležitější než značka je firemní tarif s jasnými podmínkami pro data.',
+      },
+      {
+        q: 'Je bezpečné dávat do AI firemní data?',
+        a: 'S firemním tarifem a jasnými pravidly ano. Firemní tarify velkých poskytovatelů podle svých podmínek data zákazníků k trénování nepoužívají. Hesla, osobní údaje zákazníků a dokumenty pod smlouvou o mlčenlivosti ale do bezplatných a osobních účtů nepatří.',
+      },
+      {
+        q: 'Co firmám ukládá AI Act?',
+        a: 'Při běžném používání AI hlavně dvě věci. Lidé, kteří s AI pracují, jí mají rozumět (povinnost platí od února 2025). Od srpna 2026 musí být zákazníkovi jasné, že mluví s chatbotem, a uměle vytvořená videa a fotky skutečných lidí musí být označené. Přísná pravidla pro vysoce rizikové systémy, například při náboru, platí až od prosince 2027.',
+      },
+      {
+        q: 'Kolik stojí zavedení AI ve firmě?',
+        a: 'Firemní tarify běžných AI asistentů stojí obvykle stovky korun na osobu měsíčně. K tomu připočtěte čas na zaučení, zhruba jeden pracovní den na člověka. Kolik se vrátí, spočítáte v kalkulačce v článku.',
+      },
+    ],
+  },
+  {
+    slug: 'vazba-brozury',
+    title: 'Vazba brožury a knihy: V1, V2, V4, V8 a jak spočítat hřbet',
+    short: 'Vazby V1 až V8',
+    description:
+      'Druhy vazeb tiskovin: V1 sešitá, V2 lepená, V4 šitá nití, V7 a V8 v tuhých deskách. Kdy kterou zvolit, kolik stran musí brožura mít a kalkulačka šířky hřbetu podle počtu stran a papíru.',
+    lead: 'Tenká brožura se sešívá sponkami (V1), silnější katalog se lepí (V2) a kniha, která má vydržet, se šije nití. Kterou vazbu zvolit, proč musí sedět počet stran a jak široký bude hřbet.',
+    service: 'dtp',
+    published: '2026-12-01',
+    minutes: 7,
+    imageAlt: 'Čtyři publikace s indigovými a korálovými obálkami vedle sebe na lněném ubrusu: sešitá brožura, lepená brožura, brožura šitá nití a kniha v tuhých deskách',
+    faq: [
+      {
+        q: 'Jaký je rozdíl mezi vazbou V1 a V2?',
+        a: 'V1 je sešitá vazba: archy se vloží do sebe a v přehybu se sešijí sponkami. Nemá hřbet a hodí se zhruba do 64 stran. V2 je lepená vazba: listy se ve hřbetu slepí a vlepí do obálky. Má rovný hřbet a hodí se od zhruba 40 stran výš.',
+      },
+      {
+        q: 'Kolik stran musí mít sešitá brožura?',
+        a: 'Násobek čtyř, protože každý přeložený arch má čtyři strany. Brožura tedy může mít 8, 12, 16 nebo 20 stran, ale ne 10 nebo 18. Počítají se i obálka a prázdné strany.',
+      },
+      {
+        q: 'Jak spočítat šířku hřbetu?',
+        a: 'Počet listů (polovina stran) vynásobte tloušťkou jednoho listu a přičtěte obálku. Tloušťka listu v mm je gramáž × objem papíru / 1000. Například 96 stran na matné křídě 115 g: 48 × 0,115 mm = 5,5 mm, s obálkou asi 6 mm. Přesnou hodnotu potvrdí tiskárna.',
+      },
+      {
+        q: 'Co znamená vazba V8?',
+        a: 'Knihu v tuhých deskách, které jsou potažené jedním materiálem: plátnem, potištěným laminovaným potahem (V8a), nebo papírem (V8b). Pokud mají desky hřbet z plátna a zbytek z papíru, jde o poloplátěnou vazbu V7.',
+      },
+      {
+        q: 'Která vazba vydrží nejdéle?',
+        a: 'Šitá nití, tedy V4 nebo kniha v deskách se šitým blokem. Listy nevypadávají a kniha se dobře otevírá. Lepená vazba s PUR lepidlem je také velmi pevná a levnější.',
+      },
+    ],
+  },
+  {
+    slug: 'velikost-obrazku-pro-web',
+    title: 'Velikost obrázků pro web: kolik pixelů, jaký formát a kolik kB',
+    short: 'Obrázky pro web',
+    description:
+      'Fotka přes celou šířku webu má 1920–2560 px, obrázek v textu 1200–1600 px. Jaký formát zvolit (WebP, AVIF, JPEG, PNG, SVG), kolik kB je moc, proč dvojnásobek kvůli displejům a kalkulačka rozměru podle místa na stránce.',
+    lead: 'Fotka z foťáku má 6000 px a 10 MB, webu stačí zlomek. Jaký rozměr zvolit pro úvodní fotku, obrázek v článku i náhled, kdy použít WebP a proč by mobil neměl stahovat obrázek určený pro monitor.',
+    service: 'webdesign',
+    published: '2026-12-01',
+    minutes: 7,
+    imageAlt: 'Notebook a mobil na světlém stole zobrazují stejný web s velkou fotkou hor a mřížkou menších fotek',
+    faq: [
+      {
+        q: 'Jakou velikost má mít obrázek na web?',
+        a: 'Takovou, jak široký je na stránce, a kvůli displejům s vysokou hustotou ještě dvakrát. Fotka přes celou šířku má 1920 až 2560 px, obrázek v textu 1200 až 1600 px, náhled v mřížce 600 až 800 px.',
+      },
+      {
+        q: 'Jaký formát obrázku je nejlepší pro web?',
+        a: 'Na fotky WebP nebo AVIF, které jsou při stejné kvalitě menší než JPEG. Loga a ikony patří do SVG. Snímky obrazovky a grafiku s průhledností uložte do PNG nebo bezeztrátového WebP.',
+      },
+      {
+        q: 'Kolik kB může mít obrázek na webu?',
+        a: 'Fotka přes celou šířku stránky do 300 až 350 kB, obrázek v textu do 150 kB, náhled v mřížce do 80 kB. Celá stránka by s obrázky neměla přesáhnout zhruba 1 až 2 MB.',
+      },
+      {
+        q: 'Jaký rozměr má obrázek pro sdílení na Facebooku?',
+        a: 'Náhled odkazu (og:image) se dělá v rozměru 1200 × 630 px. Důležitý obsah dejte doprostřed, některé sítě a aplikace okraje ořezávají.',
+      },
+      {
+        q: 'Záleží u obrázků pro web na DPI?',
+        a: 'Ne. Prohlížeč počítá jen pixely. Obrázek 1600 px široký vypadá stejně s údajem 72 i 300 DPI. DPI rozhoduje až při tisku.',
+      },
+    ],
+  },
+  {
     slug: 'velikost-qr-kodu',
     title: 'Velikost QR kódu pro tisk: jak malý může být na vizitce, letáku i plakátu',
     short: 'Velikost QR kódu',

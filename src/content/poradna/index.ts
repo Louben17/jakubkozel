@@ -17,6 +17,9 @@ import FormatyB from './formaty-b';
 import VelikostQrKodu from './velikost-qr-kodu';
 import VelikostPisma from './velikost-pisma';
 import RozmeryRollUpu from './rozmery-roll-upu';
+import AiVeFirme from './ai-ve-firme';
+import VazbaBrozury from './vazba-brozury';
+import VelikostObrazkuProWeb from './velikost-obrazku-pro-web';
 
 // Těla článků podle slugu (metadata jsou v ../articles.ts)
 export const BODIES: Record<string, ComponentType> = {
@@ -38,4 +41,7 @@ export const BODIES: Record<string, ComponentType> = {
   'velikost-qr-kodu': VelikostQrKodu,
   'velikost-pisma': VelikostPisma,
   'rozmery-roll-upu': RozmeryRollUpu,
+  'ai-ve-firme': AiVeFirme,
+  'vazba-brozury': VazbaBrozury,
+  'velikost-obrazku-pro-web': VelikostObrazkuProWeb,
 };

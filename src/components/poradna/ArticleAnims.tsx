@@ -621,3 +621,348 @@ export function RollupAnim() {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* AI ve firmě – smyčka jako u vývojářů: zadání, kontext, návrh, kontrola */
+/* ------------------------------------------------------------------ */
+const VIOLET = '#9B5DE5';
+const VIOLET_INK = '#6B2FB3';
+const AG_Y = 120;
+const AG_X = [80, 225, 370, 515];
+const quad = (p: number, a: number[], c: number[], b: number[]) => [
+  (1 - p) * (1 - p) * a[0] + 2 * (1 - p) * p * c[0] + p * p * b[0],
+  (1 - p) * (1 - p) * a[1] + 2 * (1 - p) * p * c[1] + p * p * b[1],
+];
+
+export function AgentLoopAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(12, 0.86);
+  const out = 1 - ramp(t, 0.92, 0.98);
+  const st = (a: number) => easeBack(ramp(t, a, a + 0.06));
+  const labels = ['Zadání', 'Kontext', 'Návrh', 'Kontrola'];
+  const appear = [0, 0.1, 0.24, 0.36];
+
+  // cesta žetonu: 0→1→2→3, vrácení obloukem 3→2, znovu 2→3
+  const seg = (a: number, b: number) => easeInOut(ramp(t, a, b));
+  let tok: number[];
+  if (t < 0.12) tok = [AG_X[0], AG_Y];
+  else if (t < 0.24) tok = [lerp(AG_X[0], AG_X[1], seg(0.12, 0.2)), AG_Y];
+  else if (t < 0.36) tok = [lerp(AG_X[1], AG_X[2], seg(0.24, 0.32)), AG_Y];
+  else if (t < 0.5) tok = [lerp(AG_X[2], AG_X[3], seg(0.38, 0.46)), AG_Y];
+  else if (t < 0.62) {
+    const [x, y] = quad(seg(0.52, 0.6), [AG_X[3], AG_Y + 74], [442, 262], [AG_X[2], AG_Y + 74]);
+    tok = [x, y - 40 + 40];
+  } else tok = [lerp(AG_X[2], AG_X[3], seg(0.64, 0.72)), AG_Y];
+  const onArc = t >= 0.5 && t < 0.62;
+
+  const ctx = ['ceník', 'e-maily', 'postupy'];
+  const draft = easeOut(ramp(t, 0.3, 0.38));
+  const fixed = ramp(t, 0.6, 0.64);
+  const no = easeBack(ramp(t, 0.46, 0.5)) * (1 - ramp(t, 0.52, 0.56));
+  const yes = easeInOut(ramp(t, 0.73, 0.79));
+  const done = easeOut(ramp(t, 0.78, 0.84));
+  const back = easeInOut(ramp(t, 0.5, 0.56)) * (1 - ramp(t, 0.66, 0.72));
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        <text x={300} y={26} textAnchor="middle" fontSize={13} fontWeight={700} fill={VIOLET_INK} opacity={easeOut(ramp(t, 0.02, 0.08))}>
+          AI dělá návrh, člověk rozhoduje
+        </text>
+
+        {/* spojnice */}
+        {[0, 1, 2].map((i) => (
+          <line
+            key={i}
+            x1={AG_X[i] + 48}
+            y1={AG_Y}
+            x2={AG_X[i + 1] - 48}
+            y2={AG_Y}
+            stroke={INK}
+            strokeOpacity={0.25}
+            strokeWidth={2}
+            strokeDasharray="4 5"
+            opacity={ramp(t, appear[i + 1], appear[i + 1] + 0.04)}
+          />
+        ))}
+
+        {/* vrácení k opravě */}
+        <path d={`M${AG_X[3]} ${AG_Y + 74} Q442 262 ${AG_X[2]} ${AG_Y + 74}`} fill="none" stroke={CORAL} strokeWidth={2} strokeDasharray="5 5" opacity={back} />
+        <text x={442} y={252} textAnchor="middle" fontSize={13} fontWeight={700} fill="#B8313B" opacity={back}>
+          vrátit k opravě
+        </text>
+
+        {/* stanice */}
+        {labels.map((l, i) => (
+          <g key={l} transform={`translate(${AG_X[i]} ${AG_Y}) scale(${st(appear[i])})`}>
+            <rect x={-46} y={-30} width={92} height={60} rx={14} fill="#fff" stroke={INK} strokeWidth={1.6} />
+            <text y={54} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>
+              {l}
+            </text>
+          </g>
+        ))}
+
+        {/* zadání: řádky úkolu */}
+        <g opacity={st(0)}>
+          <rect x={AG_X[0] - 32} y={AG_Y - 16} width={64} height={7} rx={3.5} fill={VIOLET} />
+          <rect x={AG_X[0] - 32} y={AG_Y - 3} width={50} height={4} rx={2} fill={INK} opacity={0.3} />
+          <rect x={AG_X[0] - 32} y={AG_Y + 6} width={58} height={4} rx={2} fill={INK} opacity={0.3} />
+        </g>
+
+        {/* kontext: podklady firmy */}
+        {ctx.map((c, i) => {
+          const k = easeBack(ramp(t, 0.16 + i * 0.03, 0.21 + i * 0.03));
+          return (
+            <g key={c} transform={`translate(${AG_X[1] + (i - 1) * 58} ${AG_Y - 62}) scale(${k})`}>
+              <rect x={-27} y={-11} width={54} height={22} rx={6} fill={[ORANGE, TEAL, '#FFE66D'][i]} fillOpacity={0.6} stroke={INK} strokeWidth={1} />
+              <text y={4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INK}>
+                {c}
+              </text>
+            </g>
+          );
+        })}
+        <g opacity={ramp(t, 0.2, 0.26)}>
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={AG_X[1] - 30} y={AG_Y - 14 + i * 10} width={60 - i * 10} height={5} rx={2.5} fill={i === 0 ? VIOLET : INK} opacity={i === 0 ? 0.8 : 0.25} />
+          ))}
+        </g>
+
+        {/* návrh: prostřední řádek je chybný, po opravě zezelená */}
+        {[0.9, 0.7, 0.8].map((w, i) => (
+          <rect
+            key={i}
+            x={AG_X[2] - 32}
+            y={AG_Y - 14 + i * 11}
+            width={64 * w * draft}
+            height={5}
+            rx={2.5}
+            fill={i === 1 ? (fixed > 0.5 ? TEAL : CORAL) : INK}
+            opacity={i === 1 ? 0.9 : 0.3}
+          />
+        ))}
+
+        {/* kontrola: člověk */}
+        <g transform={`translate(${AG_X[3]} ${AG_Y}) scale(${st(0.36)})`}>
+          <circle cy={-6} r={9} fill={TEAL} stroke={INK} strokeWidth={1.4} />
+          <path d="M-15 19 C-13 6 13 6 15 19" fill={TEAL} stroke={INK} strokeWidth={1.4} />
+        </g>
+        <g transform={`translate(${AG_X[3] + 40} ${AG_Y - 30}) scale(${no})`}>
+          <circle r={12} fill="#fff" stroke="#B8313B" strokeWidth={2} />
+          <path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#B8313B" strokeWidth={2.4} strokeLinecap="round" />
+        </g>
+        <g transform={`translate(${AG_X[3] + 40} ${AG_Y - 30})`} opacity={yes > 0 ? 1 : 0}>
+          <circle r={12} fill="#fff" stroke="#1D7968" strokeWidth={2} />
+          <path
+            d="M-5.5 0 L-1.5 4.5 L6 -5"
+            fill="none"
+            stroke="#1D7968"
+            strokeWidth={2.6}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray={20}
+            strokeDashoffset={20 * (1 - yes)}
+          />
+        </g>
+        <text x={AG_X[3]} y={AG_Y + 76} textAnchor="middle" fontSize={13} fontWeight={800} fill="#1D7968" opacity={done}>
+          schváleno
+        </text>
+
+        {/* žeton práce: nad stanicemi, při vracení po oblouku */}
+        <circle
+          cx={tok[0]}
+          cy={onArc ? tok[1] : tok[1] - 44}
+          r={7}
+          fill={VIOLET}
+          stroke={INK}
+          strokeWidth={1.4}
+          opacity={t > 0.04 && t < 0.76 ? 1 : 0}
+        />
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Vazby – řez hřbetem: V1 sešitá, V2 lepená, V4 šitá, V8 tuhé desky   */
+/* ------------------------------------------------------------------ */
+const INDIGO = '#6C7BD0';
+const CORAL = '#FF6B73';
+const BD_X = [75, 215, 355, 495];
+
+function Fold({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  // přeložený arch v řezu: ⊂
+  return <path d={`M${x + w} ${y - h} H${x + h} A${h} ${h} 0 0 0 ${x + h} ${y + h} H${x + w}`} fill="none" stroke={INK} strokeWidth={1.2} />;
+}
+
+export function BindingAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(11, 0.86);
+  const out = 1 - ramp(t, 0.92, 0.98);
+  const k = (i: number, a = 0) => easeOut(ramp(t, 0.03 + i * 0.18 + a, 0.12 + i * 0.18 + a));
+  const names = ['V1 sešitá', 'V2 lepená', 'V4 šitá nití', 'V8 tuhé desky'];
+  const notes = ['spony v přehybu', 'lepidlo ve hřbetu', 'složky sešité nití', 'blok v deskách'];
+  const Y = 140;
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        <text x={300} y={30} textAnchor="middle" fontSize={12} fontWeight={700} fill={SOFT} opacity={easeOut(ramp(t, 0.02, 0.08))}>
+          řez hřbetem, pohled shora
+        </text>
+
+        {/* V1: archy vložené do sebe + spona */}
+        <g opacity={k(0)} transform={`translate(${(1 - k(0)) * -20} 0)`}>
+          {[0, 1, 2, 3, 4].map((j) => (
+            <Fold key={j} x={BD_X[0] - 40 + j * 2} y={Y} w={80} h={30 - j * 5} />
+          ))}
+          <path d={`M${BD_X[0] + 42} ${Y - 33} H${BD_X[0] - 9} A33 33 0 0 0 ${BD_X[0] - 9} ${Y + 33} H${BD_X[0] + 42}`} fill="none" stroke={INDIGO} strokeWidth={3} />
+          <rect x={BD_X[0] - 46} y={Y - 2} width={34} height={4} rx={2} fill="#8b8e99" opacity={k(0, 0.06)} />
+        </g>
+
+        {/* V2: volné listy, lepidlo, obálka */}
+        <g opacity={k(1)}>
+          {Array.from({ length: 11 }, (_, j) => (
+            <line
+              key={j}
+              x1={BD_X[1] - 34 + (1 - k(1, 0.02 + j * 0.004)) * 30}
+              y1={Y - 25 + j * 5}
+              x2={BD_X[1] + 44}
+              y2={Y - 25 + j * 5}
+              stroke={INK}
+              strokeWidth={1.2}
+            />
+          ))}
+          <rect x={BD_X[1] - 40} y={Y - 28} width={6} height={56} rx={2} fill="#FFE66D" stroke={INK} strokeWidth={0.8} opacity={k(1, 0.05)} />
+          <path d={`M${BD_X[1] + 46} ${Y - 31} H${BD_X[1] - 43} V${Y + 31} H${BD_X[1] + 46}`} fill="none" stroke={INDIGO} strokeWidth={3} opacity={k(1, 0.08)} />
+        </g>
+
+        {/* V4: složky sešité nití */}
+        <g opacity={k(2)}>
+          {[0, 1, 2].map((s) =>
+            [0, 1, 2].map((j) => <Fold key={`${s}${j}`} x={BD_X[2] - 36 + j * 2} y={Y - 19 + s * 19} w={78} h={8 - j * 2.5} />),
+          )}
+          <path d={`M${BD_X[2] - 38} ${Y - 30} V${Y + 30}`} stroke={CORAL} strokeWidth={2} strokeDasharray="6 4" opacity={k(2, 0.05)} />
+          <path d={`M${BD_X[2] + 44} ${Y - 31} H${BD_X[2] - 43} V${Y + 31} H${BD_X[2] + 44}`} fill="none" stroke={INDIGO} strokeWidth={3} opacity={k(2, 0.08)} />
+        </g>
+
+        {/* V8: blok v tuhých deskách */}
+        <g opacity={k(3)}>
+          {[0, 1, 2].map((s) =>
+            [0, 1, 2].map((j) => <Fold key={`${s}${j}`} x={BD_X[3] - 30 + j * 2} y={Y - 19 + s * 19} w={72} h={8 - j * 2.5} />),
+          )}
+          <path d={`M${BD_X[3] - 32} ${Y - 30} V${Y + 30}`} stroke={CORAL} strokeWidth={2} strokeDasharray="6 4" opacity={k(3, 0.03)} />
+          <rect x={BD_X[3] - 34} y={Y - 42 - (1 - k(3, 0.05)) * 18} width={86} height={9} rx={1.5} fill={INDIGO} stroke={INK} strokeWidth={1} />
+          <rect x={BD_X[3] - 34} y={Y + 33 + (1 - k(3, 0.05)) * 18} width={86} height={9} rx={1.5} fill={INDIGO} stroke={INK} strokeWidth={1} />
+          <path
+            d={`M${BD_X[3] - 34} ${Y - 40} C${BD_X[3] - 64} ${Y - 36} ${BD_X[3] - 64} ${Y + 36} ${BD_X[3] - 34} ${Y + 40}`}
+            fill="none"
+            stroke={INDIGO}
+            strokeWidth={4}
+            opacity={k(3, 0.09)}
+          />
+        </g>
+
+        {names.map((n, i) => (
+          <g key={n} opacity={k(i, 0.04)}>
+            <text x={BD_X[i]} y={232} textAnchor="middle" fontSize={15} fontWeight={800} fill={INK}>
+              {n}
+            </text>
+            <text x={BD_X[i]} y={252} textAnchor="middle" fontSize={11.5} fill={SOFT}>
+              {notes[i]}
+            </text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Obrázky pro web – jeden originál, tři velikosti, každé zařízení svou */
+/* ------------------------------------------------------------------ */
+function Snap({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={3} fill="#CFEFF2" stroke={INK} strokeWidth={1.2} />
+      <circle cx={x + w * 0.74} cy={y + h * 0.3} r={h * 0.12} fill="#FFE66D" />
+      <path
+        d={`M${x} ${y + h} L${x + w * 0.35} ${y + h * 0.42} L${x + w * 0.58} ${y + h * 0.75} L${x + w * 0.75} ${y + h * 0.55} L${x + w} ${y + h} Z`}
+        fill={TEAL}
+      />
+    </g>
+  );
+}
+
+export function SrcsetAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(10, 0.8);
+  const out = 1 - ramp(t, 0.92, 0.98);
+  const orig = easeOut(ramp(t, 0, 0.08));
+  const versions = [
+    { w: 40, label: '640 px', kb: '≈ 25 kB', dev: 'mobil' },
+    { w: 64, label: '1280 px', kb: '≈ 100 kB', dev: 'notebook' },
+    { w: 88, label: '1920 px', kb: '≈ 220 kB', dev: 'velký monitor' },
+  ];
+  const vy = [62, 136, 216];
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        <g opacity={orig}>
+          <Snap x={24} y={96} w={120} h={80} />
+          <text x={84} y={198} textAnchor="middle" fontSize={13} fontWeight={800} fill={INK}>
+            originál 6000 px
+          </text>
+          <text x={84} y={216} textAnchor="middle" fontSize={12} fill="#B8313B" fontWeight={700}>
+            ≈ 10 MB
+          </text>
+        </g>
+
+        {versions.map((v, i) => {
+          const a = easeOut(ramp(t, 0.12 + i * 0.07, 0.22 + i * 0.07));
+          const d = easeOut(ramp(t, 0.42 + i * 0.1, 0.5 + i * 0.1));
+          const h = (v.w * 2) / 3;
+          const x = 222;
+          return (
+            <g key={v.label}>
+              <path
+                d={`M150 136 C186 136 186 ${vy[i]} ${x - 8} ${vy[i]}`}
+                fill="none"
+                stroke={INK}
+                strokeOpacity={0.25}
+                strokeWidth={1.5}
+                strokeDasharray="4 4"
+                opacity={a}
+              />
+              <g opacity={a} transform={`translate(${(1 - a) * -30} 0)`}>
+                <Snap x={x} y={vy[i] - h / 2} w={v.w} h={h} />
+                <text x={x + v.w + 10} y={vy[i] - 2} fontSize={13} fontWeight={800} fill={INK}>
+                  {v.label}
+                </text>
+                <text x={x + v.w + 10} y={vy[i] + 14} fontSize={11.5} fill={SOFT}>
+                  WebP {v.kb}
+                </text>
+              </g>
+              <line x1={384} y1={vy[i]} x2={lerp(384, 446, d)} y2={vy[i]} stroke={TEAL} strokeWidth={2.4} strokeLinecap="round" opacity={d} />
+              <g opacity={d} transform={`translate(510 ${vy[i]})`}>
+                {i === 0 && <rect x={-11} y={-20} width={22} height={40} rx={4} fill="#fff" stroke={INK} strokeWidth={1.6} />}
+                {i === 1 && (
+                  <g>
+                    <rect x={-30} y={-20} width={60} height={36} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} />
+                    <path d="M-38 19 H38" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
+                  </g>
+                )}
+                {i === 2 && (
+                  <g>
+                    <rect x={-42} y={-28} width={84} height={50} rx={3} fill="#fff" stroke={INK} strokeWidth={1.6} />
+                    <path d="M0 22 V30 M-14 31 H14" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+                  </g>
+                )}
+                <text x={i === 0 ? 20 : 0} y={i === 0 ? 4 : i === 2 ? 46 : 36} textAnchor={i === 0 ? 'start' : 'middle'} fontSize={11.5} fontWeight={700} fill={INK}>
+                  {v.dev}
+                </text>
+              </g>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}

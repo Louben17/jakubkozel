@@ -11,6 +11,7 @@ const WORDS = [
   { verb: 'Sázím', text: 'knihy a časopisy', color: '#6C7BD0' },
   { verb: 'Stavím', text: 'weby', color: '#2BB39A' },
   { verb: 'Chystám', text: 'tiskoviny', color: '#F29E4C' },
+  { verb: 'Zavádím', text: 'AI ve firmách', color: '#9B5DE5' },
   { verb: 'Ladím', text: 'katalogy', color: '#4ECDC4' },
   { verb: 'Dělám', text: 'e-shopy', color: '#B872D6' },
   { verb: 'Kreslím', text: 'plakáty', color: '#FF6B73' },
@@ -84,7 +85,7 @@ export default function Hero() {
           animate={{ y: 0 }}
           transition={{ delay: 0.2, duration: 0.7 }}
         >
-          Grafika · DTP · Weby · Tiskoviny
+          Grafika · DTP · Weby · Tiskoviny · AI
         </motion.p>
 
         {/* hlavní nadpis stránky = podpis; text pro Google a čtečky je v sr-only */}

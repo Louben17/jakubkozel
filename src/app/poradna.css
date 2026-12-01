@@ -404,3 +404,43 @@
 .ru-legend i.ru-z1 { background: rgba(43, 179, 154, 0.45); }
 .ru-legend i.ru-z2 { background: rgba(242, 158, 76, 0.45); }
 .ru-legend i.ru-banner { background: #e6e6ee; }
+
+/* AI ve firmě – kalkulačka přínosu */
+.calc-field select { width: 7.5rem; padding: 0.7rem 0.9rem; border: 2px solid transparent; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 700; }
+.calc-field select:focus { outline: none; border-color: var(--accent); }
+.calc-inputs .calc-field > span { max-width: 11rem; }
+.calc-grid dd.neg { color: #B8313B; }
+.ais-bar { display: grid; gap: 0.35rem; margin-top: 1rem; }
+.ais-bar span { display: block; height: 0.7rem; border-radius: 999px; transition: width 0.35s var(--ease); }
+.ais-bar .cost { background: #d9d9e3; }
+.ais-bar .val { background: var(--accent); }
+
+/* Vazba – kalkulačka hřbetu */
+.sp-out { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.sp-fig { margin: 0; display: grid; justify-items: center; gap: 0.35rem; }
+.sp-fig svg { display: block; max-width: 100%; height: auto; }
+.sp-fig figcaption { font-size: 0.75rem; color: var(--ink-soft); }
+.sp-info { flex: 1 1 18rem; min-width: 0; }
+.sp-grid { grid-template-columns: 1fr 1fr; }
+.prose .sp-info .calc-note { margin-top: 0.85rem; }
+.sp-page { fill: #fff; stroke: #1d1d24; stroke-opacity: 0.25; }
+.sp-spine { fill: var(--accent); fill-opacity: 0.55; stroke: #1d1d24; stroke-opacity: 0.4; }
+.sp-spine.hard { fill-opacity: 0.85; }
+.sp-staple { stroke: #8b8e99; stroke-width: 3; stroke-linecap: round; }
+.sp-thread { stroke: #1d1d24; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.sp-label { font-size: 11px; font-weight: 700; fill: #1d1d24; }
+
+/* Obrázky pro web – kalkulačka */
+.wis-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+.prose .wis-bars { display: grid; gap: 0.55rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.prose .wis-bars li { display: grid; grid-template-columns: 3.4rem 1fr 5.2rem; align-items: center; gap: 0.75rem; margin: 0; padding: 0; font-size: 0.9rem; }
+.prose .wis-bars li::before { content: none; }
+.wis-name { font-weight: 700; }
+.wis-track { position: relative; height: 0.75rem; border-radius: 999px; background: #eeeef3; }
+.wis-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--accent); transition: width 0.35s var(--ease); }
+.wis-bars li.over .wis-fill { background: #FF6B73; }
+.wis-limit { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 2px; margin-left: -1px; background: #1d1d24; }
+.wis-kb { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+@media (max-width: 640px) { .wis-grid { grid-template-columns: 1fr 1fr; } .wis-grid .main { grid-column: 1 / -1; } .calc-field select { width: 6.5rem; } }
+@media (prefers-reduced-motion: reduce) { .ais-bar span, .wis-fill { transition: none; } }
+.prose .formula { padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--bg); font-weight: 700; font-variant-numeric: tabular-nums; }

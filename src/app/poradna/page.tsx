@@ -5,9 +5,9 @@ import { breadcrumbLd, ld, pageMetadata, SITE_URL } from '@/components/seo';
 import { ARTICLES } from '@/content/articles';
 
 export const metadata = pageMetadata({
-  title: 'Poradna – grafika, tisková data a formáty',
+  title: 'Poradna – grafika, tisk, weby a AI',
   description:
-    'Praktické návody od grafika Jakuba Kozla: formáty papíru v mm i pixelech, převod px na mm, rozměr vizitky, spadávka, příprava tiskových dat, RGB vs. CMYK a formáty loga.',
+    'Praktické návody od grafika Jakuba Kozla: formáty papíru v mm i pixelech, převod px na mm, rozměr vizitky, spadávka, příprava tiskových dat, vazby brožur, obrázky pro web a zavedení AI ve firmě.',
   path: '/poradna',
 });
 

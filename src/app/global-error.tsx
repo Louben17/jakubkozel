@@ -10,6 +10,7 @@ const LINKS: [string, string][] = [
   ['/dtp', 'DTP a sazba'],
   ['/webdesign', 'Tvorba webů'],
   ['/tiskoviny', 'Tiskoviny'],
+  ['/ai-pro-firmy', 'AI školení a zavedení ve firmě'],
   ['/poradna', 'Poradna'],
   ['/kontakt', 'Kontakt'],
 ];

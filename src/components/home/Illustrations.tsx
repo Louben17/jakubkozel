@@ -430,3 +430,134 @@ export function PrintAnim() {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* 05 AI – podklady firmy → asistent → návrh → kontrola člověkem       */
+/* ------------------------------------------------------------------ */
+export function AiAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(8, 0.75);
+  const out = 1 - ramp(t, 0.9, 0.97);
+  const V = '#9B5DE5';
+
+  const sources = [
+    { y: 70, c: '#FF6B73', kind: 'doc' },
+    { y: 150, c: '#4ECDC4', kind: 'mail' },
+    { y: 230, c: '#FFE66D', kind: 'table' },
+  ];
+  const core = easeBack(ramp(t, 0.22, 0.34));
+  const pulse = env(t, 0.34, 0.4, 0.44, 0.52);
+  const spin = easeInOut(ramp(t, 0.3, 0.55)) * 90;
+  const card = easeOut(ramp(t, 0.44, 0.52));
+  const lines = [0.82, 0.64, 0.9, 0.5];
+  const person = easeBack(ramp(t, 0.66, 0.74));
+  const check = easeInOut(ramp(t, 0.72, 0.8));
+
+  return (
+    <svg ref={ref} viewBox="0 0 400 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* spojnice ze zdrojů do asistenta */}
+        {sources.map((s, i) => {
+          const len = Math.hypot(150 - 78, 150 - s.y);
+          const d = easeInOut(ramp(t, 0.1 + i * 0.04, 0.26 + i * 0.04));
+          const p = ramp(t, 0.24 + i * 0.04, 0.4 + i * 0.04);
+          const dot = p > 0 && p < 1;
+          return (
+            <g key={i}>
+              <line
+                x1={78}
+                y1={s.y}
+                x2={150}
+                y2={150}
+                stroke={V}
+                strokeWidth={1.6}
+                strokeDasharray={len}
+                strokeDashoffset={len * (1 - d)}
+                strokeLinecap="round"
+                opacity={0.55}
+              />
+              {dot && <circle cx={lerp(78, 150, easeInOut(p))} cy={lerp(s.y, 150, easeInOut(p))} r={4} fill={s.c} stroke={INK} strokeWidth={1} />}
+            </g>
+          );
+        })}
+
+        {/* zdroje: dokument, e-mail, tabulka */}
+        {sources.map((s, i) => {
+          const k = easeBack(ramp(t, i * 0.04, 0.1 + i * 0.04));
+          return (
+            <g key={s.kind} transform={`translate(48 ${s.y}) scale(${k})`}>
+              <rect x={-30} y={-24} width={60} height={48} rx={8} fill="#fff" stroke={INK} strokeWidth={1.6} />
+              {s.kind === 'doc' && (
+                <g>
+                  <rect x={-18} y={-14} width={36} height={6} rx={3} fill={s.c} />
+                  {[0, 1, 2].map((r) => (
+                    <rect key={r} x={-18} y={-2 + r * 7} width={r === 2 ? 22 : 36} height={3} rx={1.5} fill={INK} opacity={0.25} />
+                  ))}
+                </g>
+              )}
+              {s.kind === 'mail' && (
+                <g fill="none" stroke={INK} strokeWidth={1.6} strokeLinejoin="round">
+                  <rect x={-18} y={-12} width={36} height={24} rx={3} fill={s.c} fillOpacity={0.5} />
+                  <path d="M-18 -10 L0 3 L18 -10" />
+                </g>
+              )}
+              {s.kind === 'table' && (
+                <g>
+                  <rect x={-18} y={-14} width={36} height={28} rx={2} fill={s.c} fillOpacity={0.55} stroke={INK} strokeWidth={1.2} />
+                  <path d="M-18 -4.7 H18 M-18 4.7 H18 M-6 -14 V14 M6 -14 V14" stroke={INK} strokeWidth={1} opacity={0.6} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+
+        {/* asistent */}
+        <g transform={`translate(178 150) scale(${core * (1 + 0.08 * pulse)})`}>
+          <circle r={44 + 16 * pulse} fill={V} opacity={0.12 * pulse} />
+          <rect x={-34} y={-34} width={68} height={68} rx={18} fill={V} stroke={INK} strokeWidth={1.8} />
+          <g transform={`rotate(${spin})`} fill="#fff">
+            <path d="M0 -20 C3 -6 6 -3 20 0 C6 3 3 6 0 20 C-3 6 -6 3 -20 0 C-6 -3 -3 -6 0 -20 Z" />
+          </g>
+          <circle cx={19} cy={-19} r={4} fill="#FFE66D" stroke={INK} strokeWidth={1.2} opacity={pulse} />
+        </g>
+
+        {/* výstup: návrh odpovědi */}
+        <line x1={214} y1={150} x2={252} y2={150} stroke={V} strokeWidth={1.6} strokeDasharray="4 4" opacity={card} />
+        <g opacity={card} transform={`translate(${lerp(268, 256, card)} 0)`}>
+          <rect x={0} y={84} width={116} height={132} rx={12} fill="#fff" stroke={INK} strokeWidth={1.8} />
+          <rect x={14} y={98} width={46} height={8} rx={4} fill={V} />
+          {lines.map((w, i) => (
+            <rect
+              key={i}
+              x={14}
+              y={118 + i * 14}
+              width={88 * w * easeOut(ramp(t, 0.5 + i * 0.035, 0.58 + i * 0.035))}
+              height={5}
+              rx={2.5}
+              fill={INK}
+              opacity={0.28}
+            />
+          ))}
+          {/* kontrola člověkem */}
+          <g transform={`translate(96 204) scale(${person})`}>
+            <circle r={20} fill="#4ECDC4" stroke={INK} strokeWidth={1.8} />
+            <circle cy={-5} r={6} fill="#fff" stroke={INK} strokeWidth={1.4} />
+            <path d="M-10 11 C-8 3 8 3 10 11" fill="#fff" stroke={INK} strokeWidth={1.4} />
+          </g>
+          <g transform="translate(96 204)">
+            <circle cx={16} cy={-16} r={10} fill="#fff" stroke={INK} strokeWidth={1.5} opacity={check > 0 ? 1 : 0} />
+            <path
+              d="M11 -16 L15 -12 L21 -20"
+              fill="none"
+              stroke="#1D7968"
+              strokeWidth={2.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={16}
+              strokeDashoffset={16 * (1 - check)}
+            />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}

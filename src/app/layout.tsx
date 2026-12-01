@@ -90,6 +90,7 @@ export default function RootLayout({
               ['/dtp', 'DTP a sazba'],
               ['/webdesign', 'Tvorba webů'],
               ['/tiskoviny', 'Tiskoviny'],
+              ['/ai-pro-firmy', 'AI pro firmy'],
               ['/poradna', 'Poradna'],
               ['/o-mne', 'O mně'],
               ['/kontakt', 'Kontakt'],

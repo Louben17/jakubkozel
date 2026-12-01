@@ -5,7 +5,7 @@ const TO = process.env.CONTACT_TO ?? 'jakubkozel@seznam.cz';
 // dokud není v Resendu ověřená doména jakubkozel.cz, posílá se z testovací adresy Resendu
 const FROM = process.env.RESEND_FROM ?? 'Poptávka z webu <onboarding@resend.dev>';
 
-const SERVICES = ['Grafika', 'DTP', 'Weby', 'Tiskoviny'];
+const SERVICES = ['Grafika', 'DTP', 'Weby', 'Tiskoviny', 'AI'];
 const BUDGETS = ['do 10 000 Kč', '10–30 000 Kč', '30–80 000 Kč', 'nad 80 000 Kč', 'nevím'];
 const DEADLINES = ['spěchá', 'do měsíce', 'do 3 měsíců', 'bez termínu'];
 
