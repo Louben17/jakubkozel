@@ -48,6 +48,8 @@ function Num({
 }
 
 const days = (d: number) => (d === 1 ? 'pracovní den' : d > 1 && d < 5 ? 'pracovní dny' : 'pracovních dní');
+// Zaokrouhlení na krok bez „−0“
+const round = (n: number, step = 1) => Math.round(n / step) * step || 0;
 const months = (m: number) => (m === 1 ? 'měsíc' : m < 5 ? 'měsíce' : 'měsíců');
 
 // Opakované úlohy: kolikrát týdně × (minuty dnes − minuty s AI) → ušetřené hodiny a peníze proti nákladům na AI
@@ -62,14 +64,23 @@ export default function AiSavings() {
   const edit = (id: string, key: 'n' | 'before' | 'after', v: number) =>
     setTasks((ts) => ts.map((x) => (x.id === id ? { ...x, [key]: v } : x)));
 
-  const rows = tasks.map((t) => ({ ...t, saved: (t.n * WEEKS * Math.max(0, t.before - t.after)) / 60 }));
+  // Rozdíl může být i záporný: úloha, která s AI trvá déle, ubírá z celkové úspory
+  const rows = tasks.map((t) => ({ ...t, saved: (t.n * WEEKS * (t.before - t.after)) / 60 }));
   const savedMonth = rows.reduce((a, r) => a + r.saved, 0);
   const value = savedMonth * rate;
   const net = value - aiCost;
   const setup = setupH * rate;
-  const payback = net > 0 ? setup / net : Infinity;
-  const top = [...rows].sort((a, b) => b.saved - a.saved)[0];
+  const payback = net > 0 ? setup / net : Infinity; // návratnost jen při kladném přínosu
+  const sorted = [...rows].sort((a, b) => b.saved - a.saved);
+  const top = sorted[0];
+  const slower = sorted.filter((r) => r.saved < 0);
+  const worst = sorted[sorted.length - 1];
   const yearDays = Math.round((savedMonth * 12) / 8);
+  const hours = Math.abs(savedMonth);
+  const slowerNote =
+    slower.length > 0
+      ? ` U úlohy „${slower[slower.length - 1].label}“ ale AI vychází pomaleji než ruční práce. Tu bych zatím nechal na lidech.`
+      : '';
 
   return (
     <div className="calc">
@@ -115,12 +126,12 @@ export default function AiSavings() {
       <div className="calc-out" aria-live="polite">
         <dl className="calc-grid ais-grid">
           <div className="main">
-            <dt>Ušetřený čas</dt>
-            <dd>{num(Math.round(savedMonth))} h měsíčně</dd>
+            <dt>{savedMonth < 0 ? 'Práce navíc' : 'Ušetřený čas'}</dt>
+            <dd className={savedMonth < 0 ? 'neg' : undefined}>{num(round(hours, hours < 10 ? 0.1 : 1), 1)} h měsíčně</dd>
           </div>
           <div>
             <dt>Hodnota času</dt>
-            <dd>{num(Math.round(value / 100) * 100)} Kč</dd>
+            <dd className={value < 0 ? 'neg' : undefined}>{num(round(value, 100)).replace('-', '−')} Kč</dd>
           </div>
           <div>
             <dt>AI nástroje</dt>
@@ -128,21 +139,23 @@ export default function AiSavings() {
           </div>
           <div>
             <dt>Čistý přínos</dt>
-            <dd className={net < 0 ? 'neg' : undefined}>{num(Math.round(net / 100) * 100)} Kč</dd>
+            <dd className={net < 0 ? 'neg' : undefined}>{num(round(net, 100)).replace('-', '−')} Kč</dd>
           </div>
         </dl>
         <div className="ais-bar" aria-hidden="true">
           <span className="cost" style={{ width: `${Math.min(100, (aiCost / Math.max(value, aiCost, 1)) * 100)}%` }} />
-          <span className="val" style={{ width: `${Math.min(100, (value / Math.max(value, aiCost, 1)) * 100)}%` }} />
+          <span className="val" style={{ width: `${Math.min(100, (Math.max(0, value) / Math.max(value, aiCost, 1)) * 100)}%` }} />
         </div>
         <p className="calc-note">
           {rows.length === 0
             ? 'Vyberte aspoň jednu úlohu.'
-            : savedMonth < 1
-              ? 'U těchhle čísel AI skoro nic neušetří. Zkuste úlohu, která se opakuje častěji.'
-              : net <= 0
-                ? `Ušetřený čas zatím nepokryje náklady na AI. Začněte jednou úlohou a jen s lidmi, kteří ji dělají nejčastěji.`
-                : `Za rok je to asi ${num(Math.round(savedMonth * 12))} hodin, tedy ${num(yearDays)} ${days(yearDays)}. Nejvíc přinese ${top.label.toLowerCase()} (${num(Math.round(top.saved))} h měsíčně). Nastavení a zaučení se vrátí ${payback < 1 ? 'během prvního měsíce' : `asi za ${num(Math.ceil(payback))} ${months(Math.ceil(payback))}`}.`}{' '}
+            : savedMonth < 0
+              ? `S AI by vybrané úlohy zabraly o ${num(round(hours, 0.1), 1)} h měsíčně víc než dnes. Nejvíc času by stála úloha „${worst.label}“. Tam AI zatím nenasazujte, nebo nejdřív vylaďte zadání a podklady.`
+              : savedMonth < 1
+                ? `U těchhle čísel AI skoro nic neušetří. Zkuste úlohu, která se opakuje častěji.${slowerNote}`
+                : net <= 0
+                  ? `Ušetřený čas zatím nepokryje náklady na AI. Začněte jednou úlohou a jen s lidmi, kteří ji dělají nejčastěji.${slowerNote}`
+                  : `Za rok je to asi ${num(Math.round(savedMonth * 12))} hodin, tedy ${num(yearDays)} ${days(yearDays)}. Nejvíc přinese ${top.label.charAt(0).toLowerCase() + top.label.slice(1)} (${num(Math.round(top.saved))} h měsíčně). Nastavení a zaučení se vrátí ${payback < 1 ? 'během prvního měsíce' : `asi za ${num(Math.ceil(payback))} ${months(Math.ceil(payback))}`}.${slowerNote}`}{' '}
           Výchozí čísla jsou můj odhad pro malou firmu, přepište je podle sebe. Nejpřesnější je jednu úlohu týden stopovat.
         </p>
       </div>
