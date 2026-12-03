@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import Navigation from './Navigation';
@@ -13,6 +14,9 @@ import { SERVICES, type Service } from './services';
 import { breadcrumbLd, ld, serviceLd } from './seo';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Doplňkové sekce oboru AI ve vlastním chunku, ať nezatěžují ostatní podstránky
+const AiSections = dynamic(() => import('./ai/AiSections'));
 
 // Společná šablona podstránek oborů – stejný jazyk jako karty na homepage
 export default function ServicePage({ slug }: { slug: Service['slug'] }) {
@@ -89,6 +93,8 @@ export default function ServicePage({ slug }: { slug: Service['slug'] }) {
           ))}
         </div>
       </section>
+
+      {slug === 'ai' && <AiSections />}
 
       <FaqList items={s.faq} accent={s.accent} bg={s.bg} />
 

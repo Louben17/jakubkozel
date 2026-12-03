@@ -9,6 +9,7 @@ import "./globals.css";
 import "./site.css";
 import "./pages.css";
 import "./poradna.css";
+import "./ai.css";
 
 
 const inter = Inter({

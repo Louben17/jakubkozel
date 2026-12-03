@@ -349,6 +349,14 @@ export const SERVICES: Service[] = [
         a: 'Změříme to. Před začátkem zapíšeme, kolikrát týdně se úloha dělá a jak dlouho trvá, a po měsíci totéž znovu. Rozdíl v hodinách a korunách pak vidíte černé na bílém. Když vyjde, že AI na nějaké úloze nepomůže, řeknu vám to.',
       },
       {
+        q: 'Postavíte i automatizaci nebo asistenta napojeného na naše systémy?',
+        a: 'Ano. Nejčastěji v nástrojích, které už máte, třeba v Power Automate, Make nebo přímo v Microsoft 365 a Google Workspace. Začínáme pilotem na jedné úloze, kde výsledek schvaluje člověk, a rozšiřujeme podle naměřených čísel.',
+      },
+      {
+        q: 'Jak ohlídáme bezpečnost, když AI dostane přístup k e-mailu a dokumentům?',
+        a: 'Asistent dostane jen oprávnění, která k práci potřebuje, odeslání ven, platby a mazání potvrzuje člověk a před napojením projdeme, kdo co vidí ve sdílených složkách. K tomu pravidla pro tým a postup pro případ, že něco unikne.',
+      },
+      {
         q: 'Kolik to stojí?',
         a: 'Podle rozsahu. Jinak se počítá jednorázové školení pro malý tým a jinak asistent napojený na vaše systémy. Po krátkém hovoru pošlu konkrétní nabídku.',
       },

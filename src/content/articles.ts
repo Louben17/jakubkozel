@@ -17,6 +17,108 @@ export type Article = {
 // Poradna – jen metadata (těla článků jsou v ./poradna/*.tsx, ať se nenačítají do podstránek oborů)
 export const ARTICLES: Article[] = [
   {
+    slug: 'automatizace-s-ai',
+    title: 'Automatizace procesů s AI: co se vyplatí předat a co nechat lidem',
+    short: 'Automatizace s AI',
+    description:
+      'Které firemní procesy automatizovat s AI a které ne. Tři úrovně od chatu po automatizaci, Power Automate, Make, Zapier a n8n, kontrola člověkem, pilot za čtyři týdny a kalkulačka návratnosti.',
+    lead: 'Kopírovat texty do ChatGPT a zpátky ušetří pár minut. Automatizace ušetří hodiny: e-mail s objednávkou přijde, AI ji zapíše do systému a člověk schvaluje jen sporné případy. Které úlohy se na to hodí a jak začít.',
+    service: 'ai',
+    published: '2026-12-03',
+    minutes: 8,
+    imageAlt: 'Vedoucí provozu v kanceláři malého skladu se dívá na monitor se schématem propojených bloků, na stole leží stoh faktur',
+    faq: [
+      {
+        q: 'Jaké procesy se vyplatí automatizovat pomocí AI?',
+        a: 'Ty, které se dělají často, vstup přichází pořád v podobné formě, rozhoduje se podle pravidel a chyba nestojí moc. Typicky přepis objednávek a faktur z PDF, třídění e-mailů, popisky produktů nebo pravidelné reporty.',
+      },
+      {
+        q: 'Jaký je rozdíl mezi AI chatem a automatizací?',
+        a: 'V chatu člověk vkládá text a kopíruje odpověď. Automatizace se spustí sama, když přijde e-mail nebo soubor, AI v ní je jeden krok a výsledek se zapíše tam, kam patří. Člověk zasahuje jen u výjimek.',
+      },
+      {
+        q: 'Čím automatizovat bez programátora?',
+        a: 'Firmy v Microsoft 365 obvykle začínají s Power Automate. Pro propojení různých aplikací se hodí Make nebo Zapier. Kdo chce mít data na vlastním serveru, může použít n8n, potřebuje ale někoho, kdo se o server postará.',
+      },
+      {
+        q: 'Je bezpečné nechat AI zapisovat do účetnictví nebo systému?',
+        a: 'Jen s pojistkami. AI má vracet i to, co nenašla, výsledek kontrolují pravidla a sporné případy, platby a odeslání ven schvaluje člověk. Začněte s kontrolou všeho a omezujte ji podle naměřených chyb.',
+      },
+      {
+        q: 'Za jak dlouho se automatizace vrátí?',
+        a: 'Záleží na objemu. U úlohy, která se dělá stokrát měsíčně a ušetří pár minut na každém případu, se sestavení obvykle vrátí během několika měsíců. U úlohy, která se dělá párkrát do měsíce, se nevrátí nikdy. Spočítejte si to v kalkulačce v článku.',
+      },
+    ],
+  },
+  {
+    slug: 'firemni-ai-asistent',
+    title: 'Firemní AI asistent nad vlastními dokumenty: jak na to, aby nevymýšlel',
+    short: 'Firemní AI asistent',
+    description:
+      'Jak postavit AI asistenta, který odpovídá z firemních ceníků, směrnic a postupů. Jak funguje RAG, Projekty v ChatGPT a Claude, Copilot, NotebookLM nebo vlastní řešení, úklid podkladů, test na 30 otázkách a chatbot na webu.',
+    lead: 'Jaká je lhůta, kde je vzor smlouvy, kolik stojí doprava? Asistent nad firemními dokumenty odpoví za pár vteřin a ukáže zdroj. Kterou cestou ho postavit, jak připravit podklady a jak ho otestovat, aby si nevymýšlel.',
+    service: 'ai',
+    published: '2026-12-03',
+    minutes: 8,
+    imageAlt: 'Pracovnice zákaznické podpory se sluchátky u notebooku s AI chatem, odpověď odkazuje na zvýrazněnou pasáž dokumentu, vedle leží ceník a katalog',
+    faq: [
+      {
+        q: 'Jak naučit AI firemní dokumenty?',
+        a: 'Model se dokumenty neučí. Při každé otázce se v nich vyhledají související pasáže a model odpoví z nich. Stačí dokumenty nahrát do Projektu v ChatGPT nebo Claude, do Copilota v Microsoft 365, do NotebookLM, nebo postavit vlastního asistenta přes API.',
+      },
+      {
+        q: 'Co je RAG?',
+        a: 'Retrieval-augmented generation, česky generování s vyhledáváním. Systém k otázce dohledá relevantní části dokumentů a pošle je modelu, který z nich sestaví odpověď. Díky tomu odpovídá z vašich podkladů a umí uvést zdroj.',
+      },
+      {
+        q: 'Jak zabránit tomu, aby si asistent vymýšlel?',
+        a: 'Uklizené podklady s jednou platnou verzí, pokyn odpovídat jen z dokumentů a přiznat, když odpověď nenajde, uvádění zdroje u každé odpovědi a pravidelný test na sadě skutečných otázek.',
+      },
+      {
+        q: 'Použije poskytovatel naše dokumenty k trénování AI?',
+        a: 'Ve firemních tarifech ChatGPT, Claude, Microsoft 365 Copilot a Google Workspace podle podmínek poskytovatelů ne. U bezplatných a osobních účtů to tak být nemusí, proto firemní dokumenty patří jen do firemního tarifu.',
+      },
+      {
+        q: 'Může AI chatbot odpovídat zákazníkům na webu?',
+        a: 'Ano, ale firma odpovídá za to, co napíše. Zákazník musí vědět, že mluví s AI, chatbot má mít jasně dané, o čem mluví, slevy a reklamace předávat člověku a vždycky nabídnout kontakt na člověka.',
+      },
+    ],
+  },
+  {
+    slug: 'bezpecnost-ai-ve-firme',
+    title: 'Bezpečnost AI ve firmě: stínová AI, skryté pokyny v dokumentech a asistenti s přístupem k e-mailu',
+    short: 'Bezpečnost AI ve firmě',
+    description:
+      'Rizika AI ve firmě a jak se jim bránit: stínová AI na osobních účtech, prompt injection neboli skryté pokyny v dokumentech, příliš velká oprávnění asistentů a vymyšlené odpovědi. Kontrolní seznam, pravidla a postup při úniku.',
+    lead: 'Většina lidí, kteří v práci používají AI, si nosí vlastní nástroje. A asistenti s přístupem k e-mailu a dokumentům jdou přemluvit textem, který čtou. Jaká rizika AI ve firmě hrozí a co proti nim udělat bez zákazů.',
+    service: 'ai',
+    published: '2026-12-03',
+    minutes: 8,
+    imageAlt: 'Správce IT malé firmy u dvou monitorů s fialovými štíty a stavovými tečkami, na stole notebook s krytkou kamery a visací zámek',
+    faq: [
+      {
+        q: 'Co je stínová AI?',
+        a: 'AI nástroje, které zaměstnanci používají k práci bez vědomí firmy: osobní účty v chatbotech, doplňky do prohlížeče nebo aplikace na zápisy z porad. Firma pak neví, kde její data jsou.',
+      },
+      {
+        q: 'Co je prompt injection?',
+        a: 'Útok, při kterém je v dokumentu, e-mailu nebo na webu schovaný text, který AI asistent vezme jako pokyn. Třeba bílé písmo ve faktuře, které asistenta žádá, ať pošle kontakty na cizí adresu.',
+      },
+      {
+        q: 'Jak se bránit skrytým pokynům v dokumentech?',
+        a: 'Spolehlivá ochrana na úrovni modelu zatím není. Pomáhá omezit, co asistent smí: dát mu jen nutná oprávnění, oddělit čtení obsahu zvenku od přístupu k citlivým datům a nechat odeslání ven, platby a mazání potvrzovat člověkem.',
+      },
+      {
+        q: 'Je bezpečné dát AI asistentovi přístup k e-mailu?',
+        a: 'Jen s omezeními. Asistent, který čte cizí e-maily, vidí citlivá data a umí posílat zprávy, je zranitelný vůči podvrženým pokynům. Nechte ho číst a připravovat koncepty, ale odeslání ať potvrdí člověk.',
+      },
+      {
+        q: 'Co dělat, když zaměstnanec vloží citlivá data do AI?',
+        a: 'Nahlásit to určené osobě, smazat konverzaci, změnit hesla nebo klíče, které unikly, a zjistit, co přesně odešlo. U osobních údajů posoudit, jestli únik do 72 hodin nahlásit Úřadu pro ochranu osobních údajů.',
+      },
+    ],
+  },
+  {
     slug: 'co-nevkladat-do-ai',
     title: 'Co do ChatGPT nikdy nevkládat: firemní data, GDPR a nastavení účtu',
     short: 'Co nevkládat do AI',

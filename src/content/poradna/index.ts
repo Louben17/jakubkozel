@@ -22,6 +22,9 @@ import VazbaBrozury from './vazba-brozury';
 import VelikostObrazkuProWeb from './velikost-obrazku-pro-web';
 import JakPsatPrompty from './jak-psat-prompty';
 import CoNevkladatDoAi from './co-nevkladat-do-ai';
+import AutomatizaceSAi from './automatizace-s-ai';
+import FiremniAiAsistent from './firemni-ai-asistent';
+import BezpecnostAiVeFirme from './bezpecnost-ai-ve-firme';
 
 // Těla článků podle slugu (metadata jsou v ../articles.ts)
 export const BODIES: Record<string, ComponentType> = {
@@ -48,4 +51,7 @@ export const BODIES: Record<string, ComponentType> = {
   'velikost-obrazku-pro-web': VelikostObrazkuProWeb,
   'jak-psat-prompty': JakPsatPrompty,
   'co-nevkladat-do-ai': CoNevkladatDoAi,
+  'automatizace-s-ai': AutomatizaceSAi,
+  'firemni-ai-asistent': FiremniAiAsistent,
+  'bezpecnost-ai-ve-firme': BezpecnostAiVeFirme,
 };

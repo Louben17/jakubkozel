@@ -2,9 +2,9 @@ import ServicePage from '@/components/ServicePage';
 import { pageMetadata } from '@/components/seo';
 
 export const metadata = pageMetadata({
-  title: 'AI pro firmy: úspora času na opakované práci',
+  title: 'AI pro firmy: školení, automatizace a zavedení AI',
   description:
-    'Zavedení AI tam, kde firmě opravdu ušetří čas: přepis dokladů, nabídky, popisky produktů, reporty. Změříme úsporu, proškolím tým na vlastní práci, nastavím asistenta, automatizaci a pravidla podle AI Actu. Jakub Kozel.',
+    'AI školení pro firmy na vaší vlastní práci, automatizace opakovaných úloh, firemní asistent nad dokumenty a bezpečná pravidla podle AI Actu. Nejdřív změříme, kolik času úloha stojí, po měsíci, kolik jste ušetřili. Jakub Kozel.',
   path: '/ai-pro-firmy',
 });
 

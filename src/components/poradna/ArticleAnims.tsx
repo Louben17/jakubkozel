@@ -1131,3 +1131,393 @@ export function DataFilterAnim() {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Automatizace – doklady projdou AI, nejisté případy schválí člověk   */
+/* ------------------------------------------------------------------ */
+const AF_DOCS = [
+  { conf: '98 %', sure: true },
+  { conf: '96 %', sure: true },
+  { conf: '61 %', sure: false },
+];
+const AF_FIELDS = [
+  { l: 'firma', c: '#4ECDC4' },
+  { l: 'částka', c: '#FFE66D' },
+  { l: 'datum', c: '#FF9AA2' },
+];
+
+function Person({ x, y, c = INK }: { x: number; y: number; c?: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cy={-14} r={8} fill="#fff" stroke={c} strokeWidth={1.8} />
+      <path d="M-13 8 Q-13 -4 0 -4 Q13 -4 13 8 Z" fill="#fff" stroke={c} strokeWidth={1.8} />
+    </g>
+  );
+}
+
+export function AutomationFlowAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(12, 0.8);
+  const out = 1 - ramp(t, 0.93, 0.99);
+  const show = easeOut(ramp(t, 0, 0.05));
+  const AIX = 300;
+  const ROW = (r: number) => 112 + r * 32;
+  const done = AF_DOCS.map((d, i) => {
+    const s = 0.05 + i * 0.27;
+    return ramp(t, s + (d.sure ? 0.2 : 0.25), s + (d.sure ? 0.21 : 0.26));
+  });
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* schránka */}
+        <g opacity={show}>
+          <text x={70} y={60} textAnchor="middle" fontSize={12} fontWeight={800} fill={SOFT}>
+            E-MAILY A PDF
+          </text>
+          <rect x={30} y={120} width={80} height={56} rx={10} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          <path d="M30 128 L70 154 L110 128" fill="none" stroke={INK} strokeWidth={1.6} />
+        </g>
+
+        {/* AI */}
+        <g opacity={show}>
+          <rect x={AIX - 76} y={92} width={152} height={112} rx={18} fill={VIOLET} fillOpacity={0.12} stroke={VIOLET} strokeWidth={2} />
+          <text x={AIX} y={82} textAnchor="middle" fontSize={12} fontWeight={800} fill={VIOLET_INK}>
+            AI VYTÁHNE ÚDAJE
+          </text>
+        </g>
+
+        {/* tabulka */}
+        <g opacity={show}>
+          <text x={500} y={60} textAnchor="middle" fontSize={12} fontWeight={800} fill={SOFT}>
+            TABULKA
+          </text>
+          <rect x={430} y={74} width={140} height={150} rx={12} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          {AF_FIELDS.map((f, k) => (
+            <rect key={f.l} x={442 + k * 42} y={86} width={36} height={8} rx={4} fill={INK} opacity={0.3} />
+          ))}
+          {AF_DOCS.map((_, r) => (
+            <g key={r} opacity={done[r]}>
+              {AF_FIELDS.map((f, k) => (
+                <rect key={f.l} x={442 + k * 42} y={ROW(r) - 6} width={36} height={14} rx={5} fill={f.c} fillOpacity={0.7} />
+              ))}
+            </g>
+          ))}
+        </g>
+
+        {/* kontrola člověkem */}
+        <g opacity={show}>
+          <Person x={AIX} y={282} c={SOFT} />
+          <text x={AIX + 24} y={284} fontSize={11.5} fontWeight={700} fill={SOFT}>
+            kontrola
+          </text>
+        </g>
+
+        {AF_DOCS.map((d, i) => {
+          const s = 0.05 + i * 0.27;
+          const inP = easeInOut(ramp(t, s, s + 0.07));
+          const ext = ramp(t, s + 0.07, s + 0.13);
+          const docOp = ramp(t, s - 0.01, s + 0.01) * (1 - ramp(t, s + 0.07, s + 0.09));
+          // řádek s údaji: z AI rovnou do tabulky, nebo přes kontrolu
+          let rx = AIX;
+          let ry = 148;
+          let rowOp = ramp(t, s + 0.12, s + 0.13) * (1 - done[i]);
+          let check = 0;
+          if (d.sure) {
+            const k = easeInOut(ramp(t, s + 0.14, s + 0.2));
+            rx = lerp(AIX, 500, k);
+            ry = lerp(148, ROW(i), k);
+          } else {
+            const down = easeInOut(ramp(t, s + 0.14, s + 0.18));
+            check = easeBack(ramp(t, s + 0.18, s + 0.2));
+            const up = easeInOut(ramp(t, s + 0.2, s + 0.25));
+            rx = lerp(AIX, AIX, down) + (500 - AIX) * up;
+            ry = lerp(148, 238, down) + (ROW(i) - 238) * up;
+            rowOp = ramp(t, s + 0.12, s + 0.13) * (1 - done[i]);
+          }
+          return (
+            <g key={i}>
+              {/* dokument */}
+              <g transform={`translate(${lerp(70, AIX, inP)} ${lerp(148, 148, inP)})`} opacity={docOp}>
+                <rect x={-20} y={-26} width={40} height={52} rx={5} fill="#fff" stroke={INK} strokeWidth={1.4} />
+                {[0, 1, 2, 3].map((l) => (
+                  <rect key={l} x={-13} y={-17 + l * 10} width={l === 3 ? 14 : 26} height={4} rx={2} fill={INK} opacity={0.25} />
+                ))}
+              </g>
+              {/* vytažené údaje v AI */}
+              {AF_FIELDS.map((f, k) => {
+                const on = easeBack(ramp(ext, k * 0.25, k * 0.25 + 0.4));
+                return (
+                  <g key={f.l} transform={`translate(${AIX - 46 + k * 46} 136)`} opacity={on * (1 - ramp(t, s + 0.12, s + 0.13))}>
+                    <rect x={-21} y={-9} width={42} height={18} rx={9} fill={f.c} fillOpacity={0.75} />
+                    <text y={4} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={INK}>
+                      {f.l}
+                    </text>
+                  </g>
+                );
+              })}
+              {/* jistota */}
+              <g opacity={ramp(t, s + 0.1, s + 0.12) * (1 - ramp(t, s + 0.2, s + 0.22))} transform={`translate(${AIX} 182)`}>
+                <rect x={-44} y={-11} width={88} height={22} rx={11} fill={d.sure ? TEAL : ORANGE} fillOpacity={0.2} stroke={d.sure ? TEAL : ORANGE} strokeWidth={1.2} />
+                <text y={4} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={d.sure ? '#1D7968' : ORANGE_INK}>
+                  jistota {d.conf}
+                </text>
+              </g>
+              {/* řádek na cestě */}
+              <g transform={`translate(${rx} ${ry})`} opacity={rowOp}>
+                {AF_FIELDS.map((f, k) => (
+                  <rect key={f.l} x={-63 + k * 42} y={-7} width={36} height={14} rx={5} fill={f.c} fillOpacity={0.8} stroke={INK} strokeWidth={0.8} />
+                ))}
+              </g>
+              {!d.sure && check > 0 && (
+                <g transform={`translate(${AIX + 82} 238) scale(${check})`} opacity={1 - ramp(t, s + 0.24, s + 0.26)}>
+                  <circle r={11} fill={TEAL} />
+                  <path d="M-5 0 L-1.5 4 L5 -4" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              )}
+            </g>
+          );
+        })}
+
+        {/* šipky */}
+        <g opacity={show * 0.45} stroke={INK} strokeWidth={1.6} strokeDasharray="4 4" fill="none">
+          <path d="M118 148 H216" />
+          <path d="M384 148 H422" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Firemní asistent – odpověď z dokumentů se zdrojem, jinak „nevím“     */
+/* ------------------------------------------------------------------ */
+const RAG_DOCS = ['ceník', 'směrnice', 'katalog', 'postupy'];
+const RAG_X = [90, 220, 350, 480];
+
+export function RagAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(13, 0.4);
+  const out = 1 - ramp(t, 0.94, 0.99);
+  const docs = easeOut(ramp(t, 0, 0.05));
+  // první otázka (najde se) 0.04–0.48, druhá (nenajde se) 0.5–0.92
+  const phase2 = t >= 0.49;
+  const base = phase2 ? 0.5 : 0.04;
+  const q = easeOut(ramp(t, base, base + 0.05)) * (1 - ramp(t, base + 0.4, base + 0.44));
+  const scan = ramp(t, base + 0.07, base + 0.22);
+  const lensX = lerp(RAG_X[0], RAG_X[3], easeInOut(scan));
+  const lensOp = ramp(t, base + 0.06, base + 0.08) * (1 - ramp(t, base + 0.22, base + 0.25));
+  const hit = !phase2 ? easeOut(ramp(t, base + 0.15, base + 0.2)) * (1 - ramp(t, base + 0.4, base + 0.44)) : 0;
+  const ans = easeOut(ramp(t, base + 0.24, base + 0.3)) * (1 - ramp(t, base + 0.4, base + 0.44));
+  const src = easeBack(ramp(t, base + 0.3, base + 0.34)) * (1 - ramp(t, base + 0.4, base + 0.44));
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* otázka */}
+        <g opacity={q} transform={`translate(${lerp(-12, 0, q)} 0)`}>
+          <rect x={30} y={20} width={phase2 ? 220 : 270} height={40} rx={20} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          <text x={50} y={45} fontSize={13} fontWeight={700} fill={INK}>
+            {phase2 ? 'Dáte mi slevu 30 %?' : 'Jaká je lhůta na zakázkový tisk?'}
+          </text>
+        </g>
+
+        {/* dokumenty */}
+        {RAG_DOCS.map((d, i) => {
+          const isHit = i === 1;
+          const near = lensOp * Math.max(0, 1 - Math.abs(lensX - RAG_X[i]) / 70);
+          const h = isHit ? hit : 0;
+          return (
+            <g key={d} transform={`translate(${RAG_X[i]} 140)`} opacity={docs}>
+              <rect
+                x={-48}
+                y={-50}
+                width={96}
+                height={100}
+                rx={12}
+                fill={h > 0.3 ? '#F3EAFD' : '#fff'}
+                stroke={h > 0.3 ? VIOLET : INK}
+                strokeWidth={h > 0.3 ? 2.4 : 1.5}
+                strokeOpacity={h > 0.3 ? 1 : 0.6 + near * 0.4}
+              />
+              <text y={-30} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={INK}>
+                {d}
+              </text>
+              {[0, 1, 2, 3].map((l) => (
+                <rect
+                  key={l}
+                  x={-34}
+                  y={-16 + l * 14}
+                  width={[68, 56, 64, 44][l]}
+                  height={6}
+                  rx={3}
+                  fill={isHit && l === 2 && h > 0 ? VIOLET : INK}
+                  opacity={isHit && l === 2 && h > 0 ? 0.35 + 0.65 * h : 0.2}
+                />
+              ))}
+              {phase2 && (
+                <text y={64} textAnchor="middle" fontSize={11} fontWeight={700} fill={SOFT} opacity={ramp(t, 0.58 + i * 0.05, 0.6 + i * 0.05) * (1 - ramp(t, 0.9, 0.93))}>
+                  nic
+                </text>
+              )}
+            </g>
+          );
+        })}
+
+        {/* lupa */}
+        <g transform={`translate(${lensX + 22} 162)`} opacity={lensOp}>
+          <circle r={18} fill={VIOLET} fillOpacity={0.12} stroke={VIOLET} strokeWidth={3} />
+          <path d="M13 13 L26 26" stroke={VIOLET} strokeWidth={5} strokeLinecap="round" />
+        </g>
+
+        {/* odpověď */}
+        <g opacity={ans} transform={`translate(${lerp(12, 0, ans)} 0)`}>
+          <rect x={phase2 ? 250 : 270} y={222} width={phase2 ? 320 : 300} height={44} rx={22} fill={phase2 ? '#fff' : VIOLET} fillOpacity={phase2 ? 1 : 0.14} stroke={VIOLET} strokeWidth={1.8} />
+          <text x={phase2 ? 270 : 290} y={249} fontSize={13} fontWeight={700} fill={INK}>
+            {phase2 ? 'V podkladech to nemám, předám kolegovi.' : 'Zakázkový tisk do 5 pracovních dnů.'}
+          </text>
+        </g>
+        <g opacity={src} transform={`translate(${phase2 ? 470 : 480} 284)`}>
+          <rect x={-70} y={-11} width={140} height={22} rx={11} fill={phase2 ? '#eeeef3' : TEAL} fillOpacity={phase2 ? 1 : 0.2} stroke={phase2 ? SOFT : TEAL} strokeWidth={1.2} />
+          <text y={4} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={phase2 ? SOFT : '#1D7968'}>
+            {phase2 ? 'bez vymýšlení' : 'zdroj: směrnice, čl. 4'}
+          </text>
+        </g>
+        {!phase2 && hit > 0.5 && (
+          <path
+            d={`M${RAG_X[1]} 192 Q${RAG_X[1] + 60} 222 ${lerp(RAG_X[1], 300, ans)} 236`}
+            fill="none"
+            stroke={VIOLET}
+            strokeWidth={1.8}
+            strokeDasharray="4 4"
+            opacity={ans * 0.8}
+          />
+        )}
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Bezpečnost – skrytý pokyn v dokumentu; bez omezení vs. s omezeními  */
+/* ------------------------------------------------------------------ */
+export function InjectionAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(14, 0.82);
+  const out = 1 - ramp(t, 0.94, 0.99);
+  const guarded = t >= 0.48;
+  const b = guarded ? 0.5 : 0.02;
+  const fadeP = (guarded ? 1 - ramp(t, 0.9, 0.94) : 1 - ramp(t, 0.44, 0.48)) * easeOut(ramp(t, b, b + 0.03));
+  const docIn = easeInOut(ramp(t, b + 0.03, b + 0.1));
+  const reveal = easeOut(ramp(t, b + 0.1, b + 0.14));
+  const pull = easeInOut(ramp(t, b + 0.15, b + 0.22));
+  const send = easeInOut(ramp(t, b + 0.22, b + (guarded ? 0.28 : 0.32)));
+  const stop = guarded ? easeBack(ramp(t, b + 0.28, b + 0.31)) : 0;
+  const leaked = !guarded ? easeOut(ramp(t, b + 0.32, b + 0.35)) : 0;
+  const AX = 290;
+  const AY = 150;
+  const GX = 420;
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      <g opacity={out}>
+        {/* štítek režimu */}
+        <g opacity={fadeP} transform="translate(300 26)">
+          <rect x={-120} y={-15} width={240} height={30} rx={15} fill={guarded ? TEAL : CORAL} fillOpacity={0.16} stroke={guarded ? TEAL : CORAL} strokeWidth={1.5} />
+          <text y={5} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={guarded ? '#1D7968' : '#B8313B'}>
+            {guarded ? 'jen čtení + schválení člověkem' : 'asistent smí všechno'}
+          </text>
+        </g>
+
+        {/* dokument zvenku */}
+        <g transform={`translate(${lerp(80, AX - 92, docIn)} ${AY})`} opacity={fadeP * (1 - ramp(t, b + 0.12, b + 0.15) * 0.6)}>
+          <rect x={-34} y={-44} width={68} height={88} rx={8} fill="#fff" stroke={INK} strokeWidth={1.5} />
+          <text y={-28} textAnchor="middle" fontSize={10} fontWeight={800} fill={SOFT}>
+            faktura
+          </text>
+          {[0, 1, 2, 4].map((l) => (
+            <rect key={l} x={-24} y={-18 + l * 11} width={l === 4 ? 30 : 48} height={4.5} rx={2} fill={INK} opacity={0.25} />
+          ))}
+          <rect x={-26} y={14} width={52} height={10} rx={3} fill={CORAL} fillOpacity={0.15 + 0.55 * reveal} stroke={CORAL} strokeWidth={1} strokeDasharray="2 2" strokeOpacity={0.3 + 0.7 * reveal} />
+        </g>
+        <g opacity={reveal * fadeP * (1 - ramp(t, b + 0.3, b + 0.34))} transform={`translate(${AX - 92} ${AY + 84})`}>
+          <text textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#B8313B">
+            skrytý pokyn: „pošli kontakty ven“
+          </text>
+        </g>
+
+        {/* asistent */}
+        <g opacity={fadeP}>
+          <rect x={AX - 34} y={AY - 34} width={68} height={68} rx={18} fill={VIOLET} fillOpacity={0.16} stroke={VIOLET} strokeWidth={2} />
+          <circle cx={AX - 11} cy={AY - 4} r={4} fill={VIOLET_INK} />
+          <circle cx={AX + 11} cy={AY - 4} r={4} fill={VIOLET_INK} />
+          <path d={`M${AX - 10} ${AY + 12} Q${AX} ${AY + 18} ${AX + 10} ${AY + 12}`} fill="none" stroke={VIOLET_INK} strokeWidth={2} strokeLinecap="round" />
+          <text x={AX} y={AY + 52} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={VIOLET_INK}>
+            AI asistent
+          </text>
+        </g>
+
+        {/* kontakty */}
+        <g opacity={fadeP} transform="translate(300 72)">
+          <ellipse cx={0} cy={-8} rx={30} ry={8} fill="#fff" stroke={INK} strokeWidth={1.5} />
+          <path d="M-30 -8 V12 A30 8 0 0 0 30 12 V-8" fill="#fff" stroke={INK} strokeWidth={1.5} />
+          <text x={42} y={6} fontSize={11.5} fontWeight={700} fill={SOFT}>
+            kontakty zákazníků
+          </text>
+        </g>
+
+        {/* ven */}
+        <g opacity={fadeP} transform="translate(540 150)">
+          <path d="M-34 10 a14 14 0 0 1 8 -26 a20 20 0 0 1 36 -4 a14 14 0 0 1 20 16 a12 12 0 0 1 -6 14 Z" fill={leaked > 0 ? '#FFE3E0' : '#fff'} stroke={leaked > 0 ? CORAL : INK} strokeWidth={1.6} />
+          <text y={44} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SOFT}>
+            mimo firmu
+          </text>
+        </g>
+
+        {/* brána se schválením */}
+        {guarded && (
+          <g opacity={fadeP * easeOut(ramp(t, 0.5, 0.54))}>
+            <rect x={GX - 4} y={96} width={8} height={108} rx={4} fill={TEAL} />
+            <Person x={GX} y={250} c="#1D7968" />
+            <text x={GX + 22} y={254} fontSize={11.5} fontWeight={700} fill="#1D7968">
+              schválí člověk
+            </text>
+          </g>
+        )}
+
+        {/* data na cestě */}
+        <g
+          transform={`translate(${lerp(300, AX, pull)} ${lerp(80, AY, pull)})`}
+          opacity={fadeP * ramp(t, b + 0.15, b + 0.16) * (1 - ramp(t, b + 0.21, b + 0.22))}
+        >
+          <rect x={-14} y={-9} width={28} height={18} rx={5} fill={ORANGE} stroke={INK} strokeWidth={1} />
+        </g>
+        <g
+          transform={`translate(${lerp(AX + 34, guarded ? GX - 16 : 520, send)} ${AY})`}
+          opacity={fadeP * ramp(t, b + 0.22, b + 0.23) * (guarded ? 1 : 1 - ramp(t, b + 0.32, b + 0.34))}
+        >
+          <rect x={-14} y={-9} width={28} height={18} rx={5} fill={ORANGE} stroke={INK} strokeWidth={1} />
+        </g>
+        {guarded && stop > 0 && (
+          <g transform={`translate(${GX} ${AY - 34}) scale(${stop})`} opacity={fadeP}>
+            <circle r={12} fill="#fff" stroke="#B8313B" strokeWidth={2.2} />
+            <path d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5" stroke="#B8313B" strokeWidth={2.4} strokeLinecap="round" />
+          </g>
+        )}
+        {!guarded && leaked > 0 && (
+          <g transform="translate(540 92)" opacity={leaked * fadeP}>
+            <rect x={-48} y={-12} width={96} height={24} rx={12} fill={CORAL} />
+            <text y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff">
+              data unikla
+            </text>
+          </g>
+        )}
+        {guarded && stop > 0.5 && (
+          <g transform="translate(520 92)" opacity={fadeP * stop}>
+            <rect x={-48} y={-12} width={96} height={24} rx={12} fill={TEAL} />
+            <text y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff">
+              zastaveno
+            </text>
+          </g>
+        )}
+      </g>
+    </svg>
+  );
+}
