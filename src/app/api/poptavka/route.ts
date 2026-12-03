@@ -1,13 +1,18 @@
 import { NextResponse } from 'next/server';
 
-// Poptávkový formulář → e-mail přes Resend (klíč jen v proměnných prostředí, nikdy v kódu)
+// Poptávkový formulář → e-mail přes Brevo (když je nastavený BREVO_API_KEY), jinak přes Resend.
+// Klíče jen v proměnných prostředí, nikdy v kódu.
 const TO = process.env.CONTACT_TO ?? 'jakubkozel@seznam.cz';
+// odesílatel v Brevu musí být ověřený (Brevo → Senders, Domains & Dedicated IPs)
+const BREVO_SENDER = process.env.BREVO_SENDER ?? TO;
 // dokud není v Resendu ověřená doména jakubkozel.cz, posílá se z testovací adresy Resendu
 const FROM = process.env.RESEND_FROM ?? 'Poptávka z webu <onboarding@resend.dev>';
 
 const SERVICES = ['Grafika', 'DTP', 'Weby', 'Tiskoviny', 'AI'];
 const BUDGETS = ['do 10 000 Kč', '10–30 000 Kč', '30–80 000 Kč', 'nad 80 000 Kč', 'nevím'];
 const DEADLINES = ['spěchá', 'do měsíce', 'do 3 měsíců', 'bez termínu'];
+// rychlý formulář na stránce AI pro firmy
+const TOPICS = ['Školení týmu', 'Automatizace', 'Firemní asistent', 'Bezpečnost a pravidla', 'Nevím, kde začít'];
 
 // jednoduchý limit proti zahlcení: max 5 odeslání za 10 minut z jedné IP (v rámci jedné instance)
 const hits = new Map<string, number[]>();
@@ -25,8 +30,9 @@ const esc = (s: string) =>
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: Request) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return NextResponse.json({ error: 'Odesílání není nastavené.' }, { status: 500 });
+  const brevoKey = process.env.BREVO_API_KEY;
+  const resendKey = process.env.RESEND_API_KEY;
+  if (!brevoKey && !resendKey) return NextResponse.json({ error: 'Odesílání není nastavené.' }, { status: 500 });
 
   let body: Record<string, unknown>;
   try {
@@ -48,24 +54,40 @@ export async function POST(req: Request) {
   const services = Array.isArray(body.services) ? body.services.filter((s): s is string => SERVICES.includes(s as string)) : [];
   const budget = BUDGETS.includes(body.budget as string) ? (body.budget as string) : '';
   const deadline = DEADLINES.includes(body.deadline as string) ? (body.deadline as string) : '';
+  const quick = body.source === 'ai';
+  const topics = Array.isArray(body.topics) ? body.topics.filter((s): s is string => TOPICS.includes(s as string)) : [];
+  const context = str(body.context, 300);
 
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
-    return NextResponse.json({ error: 'Vyplňte prosím jméno, platný e-mail a pár slov o projektu.' }, { status: 400 });
+  // rychlý formulář stačí s jménem, e-mailem a vybraným tématem, zpráva je nepovinná
+  const enough = message.length >= 10 || (quick && topics.length > 0);
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !enough) {
+    return NextResponse.json(
+      { error: quick ? 'Vyplňte prosím jméno, platný e-mail a vyberte téma nebo napište pár slov.' : 'Vyplňte prosím jméno, platný e-mail a pár slov o projektu.' },
+      { status: 400 },
+    );
   }
 
   const rows: [string, string][] = [
     ['Jméno', name],
     ['E-mail', email],
     ['Telefon', phone || '—'],
-    ['Obor', services.join(', ') || '—'],
-    ['Rozpočet', budget || '—'],
-    ['Termín', deadline || '—'],
+    ...((quick
+      ? [
+          ['Zdroj', 'Rychlý formulář AI pro firmy'],
+          ['Téma', topics.join(', ') || '—'],
+          ...(context ? [['Z webu', context]] : []),
+        ]
+      : [
+          ['Obor', services.join(', ') || '—'],
+          ['Rozpočet', budget || '—'],
+          ['Termín', deadline || '—'],
+        ]) as [string, string][]),
   ];
 
   const html = `
   <div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;color:#1d1d24">
     <div style="height:6px;border-radius:6px;background:linear-gradient(90deg,#F66F76,#E665EC,#5C62E0,#56D2CA)"></div>
-    <h1 style="font-size:22px;margin:24px 0 16px">Nová poptávka z webu</h1>
+    <h1 style="font-size:22px;margin:24px 0 16px">${quick ? 'Nová AI poptávka z webu' : 'Nová poptávka z webu'}</h1>
     <table style="width:100%;border-collapse:collapse;font-size:15px">
       ${rows
         .map(
@@ -74,27 +96,37 @@ export async function POST(req: Request) {
         )
         .join('')}
     </table>
-    <div style="margin-top:20px;padding:18px 20px;border-radius:14px;background:#F4F4F8;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(message)}</div>
+    ${message ? `<div style="margin-top:20px;padding:18px 20px;border-radius:14px;background:#F4F4F8;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(message)}</div>` : ''}
     <p style="margin-top:20px;font-size:13px;color:#9a9dab">Odpovědět můžete rovnou na tento e-mail – odpověď půjde na ${esc(email)}.</p>
   </div>`;
 
-  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}`;
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}${message ? `\n\n${message}` : ''}`;
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: FROM,
-      to: [TO],
-      reply_to: email,
-      subject: `Poptávka: ${services.join(', ') || 'obecná'} – ${name}`,
-      html,
-      text,
-    }),
-  });
+  const subject = quick
+    ? `AI poptávka: ${topics.join(', ') || 'obecná'} – ${name}`
+    : `Poptávka: ${services.join(', ') || 'obecná'} – ${name}`;
+
+  const res = brevoKey
+    ? await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': brevoKey, 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          sender: { name: 'Poptávka z webu', email: BREVO_SENDER },
+          to: [{ email: TO }],
+          replyTo: { email, name },
+          subject,
+          htmlContent: html,
+          textContent: text,
+        }),
+      })
+    : await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject, html, text }),
+      });
 
   if (!res.ok) {
-    console.error('Resend error', res.status, await res.text());
+    console.error(brevoKey ? 'Brevo error' : 'Resend error', res.status, await res.text());
     return NextResponse.json({ error: 'Zprávu se nepodařilo odeslat. Napište mi prosím přímo na e-mail.' }, { status: 502 });
   }
 

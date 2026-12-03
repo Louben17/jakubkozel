@@ -1,7 +1,8 @@
 "use client";
 
 import Link from 'next/link';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import AiQuickForm from './AiQuickForm';
 import { motion } from 'framer-motion';
 import { FaChalkboardTeacher, FaUserTie, FaUsers } from 'react-icons/fa';
 import { useLoop, ramp, easeOut, easeInOut, easeBack, lerp } from '../home/loop';
@@ -97,8 +98,7 @@ const PATHS: Path[] = [
   },
 ];
 
-function StartPicker() {
-  const [id, setId] = useState(PATHS[0].id);
+function StartPicker({ id, setId }: { id: string; setId: (id: string) => void }) {
   const p = PATHS.find((x) => x.id === id)!;
   return (
     <section className="ai-sec" id="kde-zacit">
@@ -149,9 +149,9 @@ function StartPicker() {
             </div>
           </dl>
           <div className="ai-path-links">
-            <Link href={`/kontakt?obor=ai#poptavka`} className="svc-link" style={{ background: '#B48AF0' }}>
+            <a href="#rychly-kontakt" className="svc-link" style={{ background: '#B48AF0' }}>
               Probrat to nezávazně <span aria-hidden="true">→</span>
-            </Link>
+            </a>
             <Link href={p.article.href} className="ai-path-art">
               Poradna: {p.article.label}
             </Link>
@@ -391,7 +391,7 @@ const ANSWERS = [
   { v: 0, l: 'Ne' },
 ];
 
-function Readiness() {
+function Readiness({ onResult }: { onResult: (r: string) => void }) {
   const [a, setA] = useState<(number | null)[]>(() => QUESTIONS.map(() => null));
   const answered = a.filter((x) => x !== null).length;
   const score = Math.round((a.reduce<number>((s, x) => s + (x ?? 0), 0) / (QUESTIONS.length * 2)) * 100);
@@ -405,6 +405,8 @@ function Readiness() {
       : score < 75
         ? { t: 'Na cestě', d: 'Základ máte. Vyberte jednu opakovanou úlohu, změřte ji a vyzkoušejte na ní pilot.', c: '#F29E4C' }
         : { t: 'Připraveni na automatizaci', d: 'Můžete propojovat AI s vašimi systémy a stavět firemního asistenta.', c: TEAL };
+  const summary = answered >= 3 ? `Test připravenosti: ${score} % (${level.t}), zodpovězeno ${answered} z ${QUESTIONS.length}` : '';
+  useEffect(() => onResult(summary), [summary, onResult]);
   const R = 52;
   const C = 2 * Math.PI * R;
 
@@ -473,9 +475,9 @@ function Readiness() {
                   </ul>
                 </>
               )}
-              <Link href="/kontakt?obor=ai#poptavka" className="svc-link" style={{ background: '#B48AF0' }}>
+              <a href="#rychly-kontakt" className="svc-link" style={{ background: '#B48AF0' }}>
                 Probrat výsledek <span aria-hidden="true">→</span>
-              </Link>
+              </a>
             </>
           )}
           {answered > 0 && answered < QUESTIONS.length && (
@@ -491,12 +493,15 @@ function Readiness() {
 
 // Doplňkové sekce stránky AI pro firmy (vykresluje je ServicePage jen pro obor „ai“)
 export default function AiSections() {
+  const [pathId, setPathId] = useState(PATHS[0].id);
+  const [result, setResult] = useState('');
   return (
     <div className="ai-extra" style={VARS}>
-      <StartPicker />
+      <StartPicker id={pathId} setId={setPathId} />
       <Process />
       <Training />
-      <Readiness />
+      <Readiness onResult={setResult} />
+      <AiQuickForm pathId={pathId} result={result} />
     </div>
   );
 }

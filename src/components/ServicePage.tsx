@@ -46,7 +46,11 @@ export default function ServicePage({ slug }: { slug: Service['slug'] }) {
             <h1 className="svc-title svc-title-xl">{s.title}</h1>
             <p className="svc-lead">{s.lead}</p>
             <div className="svc-actions">
-              <Link href={`/kontakt?obor=${s.slug}#poptavka`} className="svc-link" style={{ background: s.button }}>
+              <Link
+                href={s.slug === 'ai' ? '#rychly-kontakt' : `/kontakt?obor=${s.slug}#poptavka`}
+                className="svc-link"
+                style={{ background: s.button }}
+              >
                 Nezávazně poptat <span aria-hidden="true">→</span>
               </Link>
               <a href="#nabidka" className="svc-link ghost">
