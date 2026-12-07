@@ -1521,3 +1521,327 @@ export function InjectionAnim() {
     </svg>
   );
 }
+
+// odškrtnutí / křížek v kroužku
+function Mark({ x, y, ok, s = 1, o = 1 }: { x: number; y: number; ok: boolean; s?: number; o?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      <circle r={11} fill={ok ? TEAL : CORAL} />
+      <path d={ok ? 'M-5 0 L-1.5 4 L5 -4' : 'M-4 -4 L4 4 M4 -4 L-4 4'} fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Úkoly pro AI – celá práce najednou vs. čtyři kroky s kontrolou       */
+/* ------------------------------------------------------------------ */
+const TC_STEPS = ['požadavky', 'co chybí', 'výpočet', 'nabídka'];
+const TC_X = [80, 227, 373, 520];
+const TC_ON = [0.43, 0.52, 0.61, 0.81];
+const TC_GATE = [0.48, 0.57, 0.77];
+const TC_BAD = ['chybí doprava', 'vymyšlená cena', 'jen jedna varianta'];
+
+export function TaskChainAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(14, 0.9);
+  const a = easeOut(ramp(t, 0.01, 0.05)) * (1 - ramp(t, 0.35, 0.39));
+  const b = easeOut(ramp(t, 0.39, 0.43)) * (1 - ramp(t, 0.95, 0.99));
+  const doc = easeOut(ramp(t, 0.08, 0.16));
+  const wrong = easeBack(ramp(t, 0.66, 0.69)) * (1 - ramp(t, 0.74, 0.76));
+  const fix = ramp(t, 0.7, 0.72) * (1 - ramp(t, 0.75, 0.77));
+  const done = easeBack(ramp(t, 0.86, 0.9));
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      {/* najednou */}
+      <g opacity={a}>
+        <text x={40} y={40} fontSize={12} fontWeight={800} fill={SOFT}>
+          NAJEDNOU
+        </text>
+        <rect x={40} y={118} width={180} height={64} rx={16} fill="#fff" stroke={INK} strokeWidth={1.6} />
+        <text x={130} y={155} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>
+          „Udělej nabídku“
+        </text>
+        <path d="M230 150 H296" stroke={INK} strokeOpacity={0.4} strokeWidth={2} strokeDasharray="4 4" opacity={doc} />
+        <g opacity={doc}>
+          <rect x={306} y={46} width={150} height={208} rx={12} fill="#fff" stroke={INK} strokeWidth={1.6} />
+          <rect x={324} y={66} width={84} height={8} rx={4} fill={VIOLET} />
+          {Array.from({ length: 9 }, (_, i) => (
+            <rect key={i} x={324} y={88 + i * 17} width={[114, 96, 108, 70, 112, 90, 114, 82, 60][i] * ramp(doc, i * 0.08, i * 0.08 + 0.3)} height={6} rx={3} fill={INK} opacity={0.2} />
+          ))}
+        </g>
+        {TC_BAD.map((l, i) => {
+          const k = easeBack(ramp(t, 0.19 + i * 0.04, 0.23 + i * 0.04));
+          return (
+            <g key={l} transform={`translate(${440} ${92 + i * 58})`} opacity={Math.min(1, k)}>
+              <rect x={-4} y={-14} width={144 * k} height={28} rx={14} fill="#FFE3E0" stroke={CORAL} strokeWidth={1.5} />
+              <text x={68} y={4.5} textAnchor="middle" fontSize={12} fontWeight={800} fill="#B8313B" opacity={ramp(k, 0.7, 1)}>
+                {l}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+
+      {/* po krocích */}
+      <g opacity={b}>
+        <text x={24} y={40} fontSize={12} fontWeight={800} fill={VIOLET_INK}>
+          PO KROCÍCH
+        </text>
+        {TC_STEPS.map((l, i) => {
+          const on = easeOut(ramp(t, TC_ON[i], TC_ON[i] + 0.03));
+          const redo = i === 2 ? fix : 0;
+          const last = i === 3 ? Math.min(1, done) : 0;
+          return (
+            <g key={l} transform={`translate(${TC_X[i]} 124)`}>
+              <rect x={-56} y={-36} width={112} height={72} rx={16} fill="#fff" stroke={INK} strokeWidth={1.5} strokeOpacity={0.35} />
+              <rect x={-56} y={-36} width={112} height={72} rx={16} fill={last ? TEAL : VIOLET} fillOpacity={0.15} stroke={last ? TEAL : VIOLET} strokeWidth={2} opacity={on} />
+              {redo > 0 && <rect x={-56} y={-36} width={112} height={72} rx={16} fill={ORANGE} fillOpacity={0.3} stroke={ORANGE} strokeWidth={2.4} opacity={redo} />}
+              <text y={-8} textAnchor="middle" fontSize={11} fontWeight={800} fill={SOFT}>
+                {i + 1}
+              </text>
+              <text y={13} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>
+                {l}
+              </text>
+            </g>
+          );
+        })}
+        {/* kontroly mezi kroky */}
+        {TC_GATE.map((g, i) => {
+          const x = (TC_X[i] + TC_X[i + 1]) / 2;
+          return (
+            <g key={g}>
+              <path d={`M${x} 140 V206 Q${x} 224 ${lerp(x, 300, 0.5)} 226 T300 230`} fill="none" stroke={INK} strokeOpacity={0.2} strokeWidth={1.5} strokeDasharray="3 4" />
+              <circle cx={x} cy={124} r={11} fill="#fff" stroke={INK} strokeOpacity={0.3} strokeWidth={1.5} />
+              <Mark x={x} y={124} ok s={easeBack(ramp(t, g, g + 0.03))} />
+            </g>
+          );
+        })}
+        {wrong > 0 && <Mark x={(TC_X[2] + TC_X[3]) / 2} y={124} ok={false} s={wrong} />}
+        <text x={TC_X[2]} y={182} textAnchor="middle" fontSize={12} fontWeight={800} fill={ORANGE_INK} opacity={fix}>
+          opravit cenu
+        </text>
+        <rect x={278} y={222} width={44} height={44} rx={22} fill="#fff" />
+        <Person x={300} y={252} c={VIOLET_INK} />
+        <text x={300} y={280} textAnchor="middle" fontSize={12} fontWeight={700} fill={VIOLET_INK}>
+          kontrolujete vy
+        </text>
+        <g transform={`translate(${TC_X[3]} 72) scale(${done})`}>
+          <rect x={-42} y={-13} width={84} height={26} rx={13} fill={TEAL} />
+          <text y={4.5} textAnchor="middle" fontSize={12} fontWeight={800} fill="#fff">
+            sedí
+          </text>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Skilly – AI podle popisu vybere kartu a řídí se postupem v ní       */
+/* ------------------------------------------------------------------ */
+const SK_CARDS = ['nabídka', 'popisek', 'reklamace', 'zápis z porady'];
+const SK_RUNS = [
+  { q: 'Připrav nabídku pro pekárnu', hit: 0, steps: ['vypiš položky', 'spočítej z ceníku', 'napiš podle vzoru'], out: 'nabídka' },
+  { q: 'Zákazník reklamuje hrnek', hit: 2, steps: ['co požaduje', 'najdi v řádu', 'připrav odpověď'], out: 'odpověď' },
+];
+
+export function SkillAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(14, 0.42);
+  const run = t < 0.5 ? 0 : 1;
+  const r = SK_RUNS[run];
+  const p = (t - run * 0.5) * 2; // 0..1 v rámci jednoho úkolu
+  const fade = easeOut(ramp(p, 0.01, 0.06)) * (1 - ramp(p, 0.93, 0.99));
+  const scan = easeInOut(ramp(p, 0.1, 0.28)) * r.hit;
+  const scanOp = ramp(p, 0.08, 0.11) * (1 - ramp(p, 0.3, 0.33));
+  const hit = easeOut(ramp(p, 0.3, 0.35)) * fade;
+  const open = easeOut(ramp(p, 0.34, 0.42)) * fade;
+  const out = easeOut(ramp(p, 0.7, 0.78)) * fade;
+  const CY = (i: number) => 96 + i * 50;
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      {/* úkol */}
+      <g opacity={fade} transform={`translate(${lerp(-10, 0, fade)} 0)`}>
+        <rect x={30} y={16} width={250} height={40} rx={20} fill="#fff" stroke={INK} strokeWidth={1.6} />
+        <text x={155} y={41} textAnchor="middle" fontSize={14} fontWeight={700} fill={INK}>
+          {r.q}
+        </text>
+      </g>
+
+      {/* kartotéka */}
+      {SK_CARDS.map((c, i) => {
+        const h = i === r.hit ? hit : 0;
+        return (
+          <g key={c} transform={`translate(${30 + h * 14} ${CY(i)})`} opacity={1 - (hit > 0 && i !== r.hit ? hit * 0.45 : 0)}>
+            <path d="M0 -10 q0 -8 8 -8 h40 l8 8 h106 q8 0 8 8 v22 q0 8 -8 8 h-154 q-8 0 -8 -8 Z" fill="#fff" stroke={INK} strokeOpacity={0.5} strokeWidth={1.4} />
+            <path d="M0 -10 q0 -8 8 -8 h40 l8 8 h106 q8 0 8 8 v22 q0 8 -8 8 h-154 q-8 0 -8 -8 Z" fill={VIOLET} fillOpacity={0.16} stroke={VIOLET} strokeWidth={2.2} opacity={h} />
+            <text x={18} y={13} fontSize={14} fontWeight={700} fill={INK}>
+              {c}
+            </text>
+          </g>
+        );
+      })}
+      {/* prohledávání popisů */}
+      <rect x={24} y={CY(scan) - 24} width={184} height={50} rx={12} fill="none" stroke={VIOLET} strokeWidth={2.4} strokeDasharray="6 5" opacity={scanOp} />
+
+      {/* otevřený postup */}
+      <path d={`M216 ${CY(r.hit) + 5} C238 ${CY(r.hit) + 5} 236 172 256 172`} fill="none" stroke={VIOLET} strokeWidth={2} strokeDasharray="4 4" opacity={open} />
+      <g opacity={open} transform={`translate(${lerp(-14, 0, open)} 0)`}>
+        <rect x={260} y={84} width={178} height={178} rx={16} fill="#fff" stroke={VIOLET} strokeWidth={2} />
+        <path d="M260 116 V100 q0 -16 16 -16 h146 q16 0 16 16 v16 Z" fill={VIOLET} />
+        <text x={276} y={105} fontSize={13} fontWeight={800} fill="#fff">
+          SKILL.md
+        </text>
+        {r.steps.map((s, i) => (
+          <g key={s} transform={`translate(0 ${144 + i * 42})`}>
+            <circle cx={284} r={11} fill="#EFE3FB" />
+            <text x={284} y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill={VIOLET_INK}>
+              {i + 1}
+            </text>
+            <Mark x={284} y={0} ok s={easeBack(ramp(p, 0.48 + i * 0.08, 0.53 + i * 0.08))} />
+            <text x={304} y={4.5} fontSize={13} fontWeight={600} fill={INK}>
+              {s}
+            </text>
+          </g>
+        ))}
+      </g>
+
+      {/* výsledek */}
+      <path d="M446 172 H470" stroke={INK} strokeOpacity={0.4} strokeWidth={2} strokeDasharray="4 4" opacity={out} />
+      <g opacity={out} transform={`translate(${lerp(-12, 0, out)} 0)`}>
+        <rect x={476} y={112} width={94} height={120} rx={12} fill="#fff" stroke={INK} strokeWidth={1.6} />
+        <rect x={490} y={128} width={48} height={7} rx={3.5} fill={TEAL} />
+        {[66, 54, 62, 40, 58].map((w, i) => (
+          <rect key={i} x={490} y={146 + i * 15} width={w} height={5} rx={2.5} fill={INK} opacity={0.2} />
+        ))}
+        <text x={523} y={256} textAnchor="middle" fontSize={13} fontWeight={700} fill={INK}>
+          {r.out}
+        </text>
+      </g>
+      <Mark x={566} y={114} ok s={easeBack(ramp(p, 0.8, 0.85)) * (1 - ramp(p, 0.93, 0.98))} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Web pro AI agenty – co robot přečte ze stránky produktu             */
+/* ------------------------------------------------------------------ */
+const AW_ROWS = [
+  { l: 'název', v: 'pláštěnka 110' },
+  { l: 'cena', v: '690 Kč' },
+  { l: 'skladem', v: 'ano, 8 ks' },
+  { l: 'doručení', v: 'zítra' },
+];
+
+export function AgentWebAnim() {
+  const [ref, t] = useLoop<SVGSVGElement>(14, 0.88);
+  const good = t >= 0.49;
+  const base = good ? 0.5 : 0.01;
+  const fade = easeOut(ramp(t, base, base + 0.03)) * (1 - ramp(t, base + 0.44, base + 0.48));
+  const scan = easeInOut(ramp(t, base + 0.05, base + 0.24));
+  const scanOp = ramp(t, base + 0.04, base + 0.06) * (1 - ramp(t, base + 0.24, base + 0.26));
+  const verdict = easeBack(ramp(t, base + 0.29, base + 0.33));
+  const c = good ? TEAL : CORAL;
+  const ink = good ? '#1D7968' : '#B8313B';
+
+  return (
+    <svg ref={ref} viewBox="0 0 600 300" className="illu" aria-hidden="true">
+      {/* stránka produktu */}
+      <rect x={28} y={26} width={262} height={248} rx={16} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <path d="M28 54 H290" stroke={INK} strokeOpacity={0.25} strokeWidth={1.4} />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={46 + i * 14} cy={40} r={4} fill={[CORAL, '#FFE66D', TEAL][i]} />
+      ))}
+      <g opacity={fade}>
+        <rect x={44} y={70} width={100} height={130} rx={12} fill="#EFE3FB" />
+        {/* pláštěnka */}
+        <path d="M94 92 q14 0 16 16 l18 34 -12 7 -8 -13 v44 h-28 v-44 l-8 13 -12 -7 18 -34 q2 -16 16 -16 Z" fill="#FFE66D" stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
+        <circle cx={94} cy={110} r={7} fill="#fff" stroke={INK} strokeWidth={1.2} />
+        {good ? (
+          <g>
+            <text x={160} y={88} fontSize={13.5} fontWeight={800} fill={INK}>
+              Pláštěnka 110
+            </text>
+            <text x={160} y={118} fontSize={18} fontWeight={800} fill={VIOLET_INK}>
+              690 Kč
+            </text>
+            <text x={160} y={144} fontSize={12.5} fontWeight={700} fill="#1D7968">
+              skladem 8 ks
+            </text>
+            <text x={160} y={166} fontSize={12.5} fontWeight={600} fill={SOFT}>
+              zítra u vás
+            </text>
+          </g>
+        ) : (
+          <g>
+            <text x={160} y={88} fontSize={13.5} fontWeight={800} fill={INK}>
+              Pláštěnka 110
+            </text>
+            <g transform="rotate(-8 212 130)">
+              <rect x={164} y={106} width={100} height={46} rx={10} fill={CORAL} />
+              <text x={214} y={126} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff">
+                AKCE
+              </text>
+              <text x={214} y={143} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff">
+                cena v obrázku
+              </text>
+            </g>
+            <text x={160} y={184} fontSize={11.5} fontWeight={600} fill={SOFT} textDecoration="underline">
+              ověřit dostupnost
+            </text>
+          </g>
+        )}
+        <rect x={44} y={222} width={230} height={34} rx={17} fill={INK} />
+        <text x={159} y={244} textAnchor="middle" fontSize={13} fontWeight={700} fill="#fff">
+          Do košíku
+        </text>
+      </g>
+      {/* čtecí paprsek */}
+      <g opacity={scanOp} transform={`translate(0 ${lerp(60, 266, scan)})`}>
+        <rect x={30} y={-16} width={258} height={16} fill={VIOLET} opacity={0.14} />
+        <path d="M30 0 H288" stroke={VIOLET} strokeWidth={2.6} />
+      </g>
+
+      {/* robot */}
+      <g transform="translate(352 62)">
+        <path d="M0 -26 V-36" stroke={VIOLET_INK} strokeWidth={2.4} strokeLinecap="round" />
+        <circle cy={-38} r={4} fill={VIOLET_INK} />
+        <rect x={-26} y={-26} width={52} height={44} rx={14} fill="#fff" stroke={VIOLET} strokeWidth={2.4} />
+        <circle cx={-9} cy={-5} r={4} fill={VIOLET_INK} />
+        <circle cx={9} cy={-5} r={4} fill={VIOLET_INK} />
+        <path d="M-8 8 H8" stroke={VIOLET_INK} strokeWidth={2.2} strokeLinecap="round" />
+      </g>
+      <text x={392} y={64} fontSize={13} fontWeight={800} fill={VIOLET_INK}>
+        Co robot přečetl
+      </text>
+
+      {/* přečtené údaje */}
+      {AW_ROWS.map((row, i) => {
+        const ok = good || i === 0;
+        const on = easeOut(ramp(t, base + 0.1 + i * 0.045, base + 0.13 + i * 0.045)) * fade;
+        return (
+          <g key={row.l} transform={`translate(326 ${92 + i * 36})`}>
+            <rect width={246} height={30} rx={10} fill="#fff" fillOpacity={0.75} />
+            <text x={14} y={20} fontSize={12.5} fontWeight={700} fill={SOFT}>
+              {row.l}
+            </text>
+            <g opacity={on}>
+              <text x={100} y={20} fontSize={13} fontWeight={800} fill={ok ? INK : '#B8313B'}>
+                {ok ? row.v : 'nezjištěno'}
+              </text>
+              <Mark x={226} y={15} ok={ok} s={0.85} />
+            </g>
+          </g>
+        );
+      })}
+
+      {/* závěr */}
+      <g transform={`translate(449 262) scale(${verdict})`} opacity={fade}>
+        <rect x={-106} y={-18} width={212} height={36} rx={18} fill={c} fillOpacity={0.18} stroke={c} strokeWidth={1.8} />
+        <text y={5} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={ink}>
+          {good ? 'doporučí vás' : 'doporučí konkurenci'}
+        </text>
+      </g>
+    </svg>
+  );
+}

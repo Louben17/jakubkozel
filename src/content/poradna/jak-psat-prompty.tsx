@@ -102,7 +102,8 @@ export default function JakPsatPrompty() {
       <p>
         Ještě líp je udělat ze šablony vlastního asistenta. ChatGPT tomu říká GPTs, Claude Projekty a Gemini Gemy.
         Asistent má zadání, ceník a pár povedených vzorů uložené natrvalo a vy mu posíláte jen parametry dalšího
-        produktu nebo další poptávku. Celý tým pak píše stejně a nikdo nevymýšlí zadání od nuly.
+        produktu nebo další poptávku. Celý tým pak píše stejně a nikdo nevymýšlí zadání od nuly. Ještě dál jdou{' '}
+        <Link href="/poradna/skilly-a-md-soubory">skilly</Link>, soubory s postupem, které si AI načte sama.
       </p>
       <p>
         Kolik takhle ušetříte na úlohách, které se u vás opakují, si můžete spočítat v článku{' '}
@@ -151,7 +152,10 @@ export default function JakPsatPrompty() {
           Chybí fakta. AI pak doplní vlastní, třeba materiál nebo slevu, kterou nemáte. Každé číslo v hotovém textu
           zkontrolujte.
         </li>
-        <li>Všechno v jednom zadání. „Napiš celý web“ dopadne hůř než pět zadání po stránkách.</li>
+        <li>
+          Všechno v jednom zadání. „Napiš celý web“ dopadne hůř než pět zadání po stránkách. Jak velkou práci rozdělit,
+          popisuje článek <Link href="/poradna/jak-zadavat-ukoly-ai">Jak zadávat úkoly AI</Link>.
+        </li>
         <li>
           Text bez čtení. Věty jako „V dnešní uspěchané době“ nebo „Neváhejte nás kontaktovat“ prozradí, že text psala
           AI. Škrtněte je, nebo je rovnou dejte do toho, čemu se vyhnout.

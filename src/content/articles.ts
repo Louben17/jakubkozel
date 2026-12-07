@@ -17,6 +17,108 @@ export type Article = {
 // Poradna – jen metadata (těla článků jsou v ./poradna/*.tsx, ať se nenačítají do podstránek oborů)
 export const ARTICLES: Article[] = [
   {
+    slug: 'jak-zadavat-ukoly-ai',
+    title: 'Jak zadávat úkoly AI: poskládat prompt, rozdělit práci na kroky a zkontrolovat výsledek',
+    short: 'Jak zadávat úkoly AI',
+    description:
+      'Jak zadat AI větší práci, aby ji nikdo nemusel předělávat. Pořadí částí promptu, rozdělení na kroky, zadání pro agenta, kontrola v nové konverzaci a plánovač s hotovými prompty pro nabídku, report, popisky i článek.',
+    lead: 'Na krátký e-mail stačí jedna věta. Nabídku, report nebo sto popisků už AI najednou pokazí. Jak práci rozdělit na kroky, jak poskládat prompt, co napsat agentovi a podle čeho poznat, že je výsledek v pořádku.',
+    service: 'ai',
+    published: '2026-12-07',
+    minutes: 8,
+    imageAlt: 'Majitel malé firmy skládá na stole do řady pět barevných kartiček jako kroky plánu, vedle má notebook se schématem propojených bloků',
+    faq: [
+      {
+        q: 'Jak správně zadat úkol umělé inteligenci?',
+        a: 'Vložte nejdřív podklady a pod ně napište situaci, úkol, pravidla a podobu výstupu. U větší práce rozdělte úkol na kroky, po každém si nechte ukázat mezivýsledek a až po kontrole pokračujte.',
+      },
+      {
+        q: 'Co je řetězení promptů?',
+        a: 'Rozdělení jedné velké práce na několik promptů, kdy další krok vychází z výsledku předchozího. U cenové nabídky třeba požadavky, chybějící údaje, výpočet a teprve nakonec text. Chyba se zachytí dřív, než se dostane do hotového dokumentu.',
+      },
+      {
+        q: 'Jaký je rozdíl mezi AI chatem a agentem?',
+        a: 'Chat odpovídá na jednotlivé zprávy. Agent si práci rozplánuje sám, otevírá soubory, hledá na webu a pokračuje, dokud není hotovo. Proto potřebuje předem vědět, co nesmí a jak má vypadat hotový výsledek.',
+      },
+      {
+        q: 'Proč AI v dlouhé konverzaci odpovídá hůř?',
+        a: 'Na začátku si domyslí, co nevěděla, a dál na tom staví. Podle výzkumu z roku 2025 byly výsledky u zadání po kouskách v průměru o 39 % horší než u zadání najednou. Když nepomůžou dvě opravy, nechte si konverzaci shrnout a začněte novou.',
+      },
+      {
+        q: 'Jak zkontrolovat, že AI odpověděla správně?',
+        a: 'Otevřete novou konverzaci, vložte podklady i výsledek a nechte vypsat jen chyby podle konkrétních kritérií. Součty přepočítejte v tabulce a ceny, jména a termíny porovnejte s podklady sami.',
+      },
+    ],
+  },
+  {
+    slug: 'skilly-a-md-soubory',
+    title: 'Skilly a MD soubory: jak AI jednou naučit, jak se to u vás dělá',
+    short: 'Skilly a MD soubory',
+    description:
+      'Co je MD soubor, SKILL.md, CLAUDE.md a AGENTS.md a jak z nich udělat firemní postupy, kterých se AI drží. Příklad skillu, generátor ke stažení, kam ho nahrát v Claude a ChatGPT a na co si dát pozor.',
+    lead: 'V každém novém chatu vysvětlujete AI totéž: jak píšete, odkud brát ceny, co nesmí. Dá se to napsat jednou do textového souboru, který si AI načte sama. Co jsou skilly a MD soubory a jak si vlastní napsat bez programování.',
+    service: 'ai',
+    published: '2026-12-07',
+    minutes: 8,
+    imageAlt: 'Žena v malé kanceláři vytahuje kartičku z dřevěné kartotéky s barevnými kartami, vedle má notebook s otevřeným dokumentem',
+    faq: [
+      {
+        q: 'Co je soubor MD a jak ho otevřít?',
+        a: 'Textový soubor ve formátu Markdown, kde se nadpisy a seznamy značí obyčejnými znaky, třeba křížkem nebo pomlčkou. Otevřete ho v Poznámkovém bloku nebo v jakémkoli jiném textovém editoru.',
+      },
+      {
+        q: 'Co je AI skill?',
+        a: 'Složka se souborem SKILL.md, ve kterém je popsaný postup na jednu opakovanou práci. AI zná název a popis skillu a celý postup si načte, až když se taková práce objeví.',
+      },
+      {
+        q: 'Jaký je rozdíl mezi SKILL.md, CLAUDE.md a AGENTS.md?',
+        a: 'CLAUDE.md a AGENTS.md obsahují pravidla, která platí pořád, a AI je čte na začátku práce ve složce. SKILL.md popisuje jednu konkrétní práci a načte se jen tehdy, když je potřeba.',
+      },
+      {
+        q: 'Fungují skilly i v ChatGPT?',
+        a: 'Ano, podle nápovědy OpenAI v tarifech Business, Enterprise a Edu podle nastavení firmy. Claude je má ve všech tarifech včetně bezplatného. Jinde můžete text souboru vložit do pokynů projektu nebo přímo do chatu.',
+      },
+      {
+        q: 'Musím umět programovat, abych napsal skill?',
+        a: 'Ne. Skill je text s názvem, popisem a postupem. Nejjednodušší je udělat práci s AI jednou v chatu a pak ji požádat, ať z konverzace skill napíše.',
+      },
+    ],
+  },
+  {
+    slug: 'web-pro-ai-agenty',
+    title: 'Jak připravit web a e-shop pro AI roboty a agenty',
+    short: 'Web pro AI roboty a agenty',
+    description:
+      'Jak nastavit firemní web a e-shop, aby je ChatGPT, Gemini, Claude a Perplexity přečetly a doporučily. robots.txt s generátorem, strukturovaná data, llms.txt, produktový feed, ovládání pro agenty a kontrolní seznam.',
+    lead: 'Zákazníci se na produkty a firmy ptají AI a ta jim pošle tři tipy. Jak nastavit robots.txt, obsah, strukturovaná data a produktový feed, aby vás roboti přečetli a agenti dokázali objednat. A co klidně vynechat.',
+    service: 'ai',
+    published: '2026-12-07',
+    minutes: 10,
+    imageAlt: 'Malý bílý robot s fialovým displejem stojí na pultu obchodu před regály s hrnky, textilem a krabicemi, v pozadí majitel s notebookem',
+    faq: [
+      {
+        q: 'Jak dostat firmu do odpovědí ChatGPT?',
+        a: 'V robots.txt povolte robota OAI-SearchBot, mějte ceny, služby a kontakty na webu jako text a odpovídejte konkrétně na otázky zákazníků. Zařazení do odpovědí zaručit nejde, tímhle mu ale přestanete bránit.',
+      },
+      {
+        q: 'Mám v robots.txt zablokovat GPTBot?',
+        a: 'Záleží na vás. GPTBot sbírá texty k trénování modelů a na vyhledávání v ChatGPT nemá vliv, to obstarává OAI-SearchBot. Kdo chce, aby o něm AI věděla co nejvíc, nechá povolené oba.',
+      },
+      {
+        q: 'Potřebuje web soubor llms.txt?',
+        a: 'Nutně ne. Google ho pro vyhledávání nepoužívá a pozice nezlepší ani nezhorší. Přidat ho můžete, až budete mít hotový robots.txt, texty a strukturovaná data.',
+      },
+      {
+        q: 'Dá se v Česku nakupovat přímo v ChatGPT?',
+        a: 'V prosinci 2026 ne. Nakupování v ChatGPT je spuštěné v USA a platí se i tam v e-shopu. Českým obchodům může ChatGPT přivést zákazníka na stránku produktu.',
+      },
+      {
+        q: 'Co je potřeba v e-shopu upravit pro AI agenty?',
+        a: 'Parametry, cenu, dostupnost, dopravu a vrácení v textu i ve feedu, opravdová tlačítka a popsaná pole formulářů, žádná okna přes obsah a objednávku bez registrace s konečnou cenou před odesláním.',
+      },
+    ],
+  },
+  {
     slug: 'automatizace-s-ai',
     title: 'Automatizace procesů s AI: co se vyplatí předat a co nechat lidem',
     short: 'Automatizace s AI',

@@ -25,6 +25,9 @@ import CoNevkladatDoAi from './co-nevkladat-do-ai';
 import AutomatizaceSAi from './automatizace-s-ai';
 import FiremniAiAsistent from './firemni-ai-asistent';
 import BezpecnostAiVeFirme from './bezpecnost-ai-ve-firme';
+import JakZadavatUkolyAi from './jak-zadavat-ukoly-ai';
+import SkillyAMdSoubory from './skilly-a-md-soubory';
+import WebProAiAgenty from './web-pro-ai-agenty';
 
 // Těla článků podle slugu (metadata jsou v ../articles.ts)
 export const BODIES: Record<string, ComponentType> = {
@@ -54,4 +57,7 @@ export const BODIES: Record<string, ComponentType> = {
   'automatizace-s-ai': AutomatizaceSAi,
   'firemni-ai-asistent': FiremniAiAsistent,
   'bezpecnost-ai-ve-firme': BezpecnostAiVeFirme,
+  'jak-zadavat-ukoly-ai': JakZadavatUkolyAi,
+  'skilly-a-md-soubory': SkillyAMdSoubory,
+  'web-pro-ai-agenty': WebProAiAgenty,
 };

@@ -172,7 +172,8 @@ export default function WebProZivnostnika() {
       <p>
         I když se vás zákon netýká, základy přístupnosti se vyplatí: dostatečný kontrast textu, popisky obrázků,
         formulář ovladatelný z klávesnice a písmo, které se dá zvětšit. Takový web se líp používá všem, i lidem na
-        slunci s telefonem v ruce.
+        slunci s telefonem v ruce. A vyznají se v něm i{' '}
+        <Link href="/poradna/web-pro-ai-agenty">roboti a AI agenti</Link>, kteří na web chodí místo zákazníků.
       </p>
 
       <h2 id="zakaznici">Co na webu hledají zákazníci</h2>
